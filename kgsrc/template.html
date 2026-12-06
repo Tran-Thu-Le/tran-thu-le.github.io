@@ -175,10 +175,10 @@ function titleBlock(p){return`<div class="pdate">${esc(p.head.attrs.date||"")}</
 function relHtml(p,n){const o=p.links.filter(l=>l.s===n.id),i=p.links.filter(l=>l.t===n.id);if(!o.length&&!i.length)return"";
   const a=(l,id,ar)=>`<span class="rel-i">${l.type} ${ar} <a data-go="${nid(p,p.by[id])}">${esc(p.by[id].label)}</a></span>`;
   return`<div class="rel">${o.map(l=>a(l,l.t,"→")).join(" · ")}${o.length&&i.length?" · ":""}${i.map(l=>a(l,l.s,"←")).join(" · ")}</div>`;}
-function itemHtml(p,i){const M=model(p);
+function itemHtml(p,i,bare){const M=model(p);
   if(i.k==="s"){if(i.s===M.top)return"";const h=Math.min(Math.max(i.s.level,1),6);return`<h${h} class="sh">${esc(i.s.title)}</h${h}>`+(i.s.content?md(i.s.content):"")}
   const n=i.n;if(n===p.head)return"";
-  return`<div class="node" data-node="${nid(p,n)}" id="${nid(p,n)}"><h3>${hi(esc(n.label))}<span class="ty">${n.type}</span><small>@${esc(n.id)}</small></h3>${hi(md(n.content))}${relHtml(p,n)}</div>`;}
+  return`<div class="node" data-node="${nid(p,n)}" id="${nid(p,n)}"><h3>${hi(esc(n.label))}${bare?"":`<span class="ty">${n.type}</span><small>@${esc(n.id)}</small>`}</h3>${hi(md(n.content))}${bare?"":relHtml(p,n)}</div>`;}
 function vBook(p){return titleBlock(p)+visItems(p).map(i=>itemHtml(p,i)).join("");}
 function vLecture(p){const M=model(p),L0=LEC[p.i]??(LEC[p.i]={cur:0,depth:3,fold:new Set(),toc:false}),L=L0,its=visItems(p);
   const units=its.filter(i=>i.k==="s"&&M.rank(i.s)<=L.depth).map(i=>i.s),isU=new Set(units.map(u=>u.id));
@@ -190,7 +190,7 @@ function vLecture(p){const M=model(p),L0=LEC[p.i]??(LEC[p.i]={cur:0,depth:3,fold
   const toc=units.filter(x=>!folded(x)).map(x=>{const idx=units.indexOf(x),h=kids(x.id).length;
     return`<div class="toc ${idx===L.cur?"on":""}" style="padding-left:${(M.rank(x)-1)*16}px"><span class="tw" data-lecfold="${p.i}:${x.id}">${h?(L.fold.has(x.id)?"▸":"▾"):""}</span><a data-lecgo="${p.i}:${idx}">${esc(x===M.top?p.head.label:x.title)}</a></div>`}).join("");
   const sub=kids(u.id);
-  const main=(u===M.top?titleBlock(p):`<h2 class="sh first">${esc(u.title)}</h2>`)+(body[u.id]||[]).filter(i=>!(i.k==="s"&&i.s===u)).map(i=>itemHtml(p,i)).join("")+
+  const main=(u===M.top?titleBlock(p):`<h2 class="sh first">${esc(u.title)}</h2>`)+(body[u.id]||[]).filter(i=>!(i.k==="s"&&i.s===u)).map(i=>itemHtml(p,i,true)).join("")+
     (sub.length?`<div class="rel" style="margin-top:2em">${sub.map(x=>`<a data-lecgo="${p.i}:${units.indexOf(x)}">${esc(x.title)}</a>`).join(" · ")}</div>`:"");
   return`<div class="lecbar"><a data-lectoc="${p.i}">${L.toc?"▾":"▸"} Contents</a><span class="sp"></span><a data-lecstep="${p.i}:-1" class="${L.cur?"":"dis"}">← Prev</a><span>${L.cur+1} / ${units.length}</span><a data-lecstep="${p.i}:1" class="${L.cur<units.length-1?"":"dis"}">Next →</a></div>`+
    (L.toc?`<div class="toctree"><label>Depth <select data-lecdepth="${p.i}">${[1,2,3,4,5,6].map(d=>`<option ${d===L.depth?"selected":""}>${d}</option>`).join("")}</select></label>${toc}</div>`:"")+main;}
