@@ -48,6 +48,12 @@ ISO date `YYYY-MM-DD` of the post or of the node.
 
 List of topic names declared in the Topics section.
 
+@node tag-folder
+- label: folder
+- type: Concept
+
+Path of the post in the Notes tree, e.g. `Theoretical Mathematics/Set theory`.
+
 @node tag-source
 - label: source
 - type: Concept

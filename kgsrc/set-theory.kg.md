@@ -13,6 +13,7 @@ use:
 - source: lecture notes
 - level: intro
 - status: draft
+- folder: Theoretical Mathematics/Set theory
 - topics: (maths)
 
 A short KING Markdown demo: each node is a piece of knowledge with tags and links. Switch the view to see nodes, tags and dependencies.

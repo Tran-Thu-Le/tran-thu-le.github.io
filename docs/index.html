@@ -1,164 +1,235 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="academic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dr. Trần Thủ Lễ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <style>
-:root{--w:260px}
-[data-theme=light]{--bg:#fff;--side:#f5f5f4;--fg:#1c1c1c;--mut:#6b6b6b;--bd:#dcdcd8;--ac:#1d4ed8;--card:#fafaf9;--hl:#fff3a3}
-[data-theme=dark]{--bg:#16181d;--side:#1d2027;--fg:#e4e4e4;--mut:#9aa0aa;--bd:#2f333c;--ac:#7aa7ff;--card:#1b1e24;--hl:#5a4d10}
-[data-theme=sepia]{--bg:#f1e4c3;--side:#e6d6ae;--fg:#3b2f1e;--mut:#7a6746;--bd:#cdb98a;--ac:#8a3b12;--card:#f6ebd0;--hl:#f0cf6a}
+:root{--w:230px;--rw:300px}
+[data-theme=academic]{--bg:#fbfaf6;--fg:#23222b;--mut:#7b7a86;--line:#d9d6e6;--ac:#4a3f8f;--hl:#ece6ff}
+[data-theme=light]{--bg:#fff;--fg:#1d1d1f;--mut:#76767c;--line:#e2e2e6;--ac:#3d4fa8;--hl:#e8ecff}
+[data-theme=dark]{--bg:#15161b;--fg:#e3e1ea;--mut:#8e8ca0;--line:#2e2f3a;--ac:#a79cf0;--hl:#34305a}
+[data-theme=sepia]{--bg:#f3e8cb;--fg:#3a2e1c;--mut:#85704c;--line:#d6c498;--ac:#7a3b1d;--hl:#ecd68f}
 *{box-sizing:border-box}
-body{margin:0;display:flex;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.65 Georgia,"Times New Roman",serif}
-[data-theme=sepia] body{background-image:radial-gradient(ellipse at top,rgba(255,255,255,.25),transparent 70%)}
-#side{width:var(--w);min-width:140px;max-width:70vw;background:var(--side);border-right:1px solid var(--bd);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;font:14px/1.5 system-ui,sans-serif}
-#grip{width:5px;cursor:col-resize;position:sticky;top:0;height:100vh;margin-left:-3px;z-index:5}
-#grip:hover,#grip.on{background:var(--ac);opacity:.5}
-h1.name{font:600 19px Georgia,serif;margin:0 0 18px}
-nav a{display:block;padding:5px 8px;border-radius:4px;color:var(--fg);text-decoration:none;cursor:pointer}
-nav a.on,nav a:hover{background:var(--bd)}
-.sec{margin-top:14px;padding-top:10px;border-top:1px solid var(--bd)}
-details>summary{cursor:pointer;padding:4px 0;font-weight:600;list-style:none}
-details>summary::before{content:"▸ ";color:var(--mut)}details[open]>summary::before{content:"▾ "}
-details .in{padding:4px 0 6px 12px;display:flex;flex-direction:column;gap:4px}
-input[type=search],select{width:100%;padding:4px 6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:4px}
-label.ck{display:flex;gap:6px;align-items:center;cursor:pointer}
-.theme{display:flex;gap:4px;margin-bottom:6px}
-.theme button{flex:1;padding:4px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:4px;cursor:pointer}
-.theme button.on{background:var(--ac);color:var(--bg)}
-#pv{margin-top:auto;padding-top:14px;color:var(--mut);font-size:13px}
-main{flex:1;max-width:860px;padding:32px 40px 80px;min-width:0}
-h1,h2,h3{line-height:1.25}
-.post-h{border-bottom:1px solid var(--bd);margin-bottom:8px}
-.meta{font:13px system-ui,sans-serif;color:var(--mut)}
-.chip{display:inline-block;font:12px system-ui,sans-serif;padding:1px 8px;border:1px solid var(--bd);border-radius:10px;margin:0 4px 2px 0;background:var(--card)}
-.chip.topic{border-color:var(--ac);color:var(--ac)}
-.node{border-left:4px solid var(--bd);padding:2px 0 2px 14px;margin:18px 0}
-.node h3{margin:.2em 0}
-.hl-on .node.t-Concept{border-color:#2563eb}.hl-on .node.t-Example{border-color:#16a34a}.hl-on .node.t-Warning{border-color:#dc2626}.hl-on .node.t-Post{border-color:#9333ea}
-.hl-on .node.t-Concept h3::after{content:" · concept"}.hl-on .node.t-Example h3::after{content:" · example"}.hl-on .node.t-Warning h3::after{content:" · warning"}
-.hl-on h3::after{font:12px system-ui;color:var(--mut)}
-.hide-tags .tags{display:none}
-mark{background:var(--hl);color:inherit}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.cards .node{border:1px solid var(--bd);border-left-width:4px;background:var(--card);padding:8px 12px;margin:0;border-radius:4px}
-.dep{font:13px system-ui;color:var(--mut)}.dep a{color:var(--ac);cursor:pointer}
-svg text{fill:var(--fg);font:12px system-ui}svg .e{stroke:var(--mut);fill:none}svg rect{fill:var(--card);stroke:var(--bd)}
-a{color:var(--ac)}
-.src{margin-top:30px;font:13px system-ui}
-details.code pre{background:var(--card);border:1px solid var(--bd);padding:10px;overflow:auto;font-size:12.5px}
-@media(max-width:700px){body{flex-direction:column}#side{width:100%!important;height:auto;position:static;max-width:none}#grip{display:none}main{padding:20px}}
+html{scrollbar-width:thin}
+body{margin:0;display:flex;min-height:100vh;background:var(--bg);color:var(--fg);font:20px/1.62 "EB Garamond",Georgia,serif;font-feature-settings:"liga","onum"}
+a{color:var(--ac);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline;text-underline-offset:3px}
+.sc{font-variant:small-caps;letter-spacing:.09em}
+/* left */
+#side{width:var(--w);min-width:150px;padding:34px 22px 22px 30px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;font-size:16px}
+#grip{width:7px;cursor:col-resize;position:sticky;top:0;height:100vh;margin-left:-4px;margin-right:-3px;z-index:5;border-left:1px solid var(--line)}
+#grip:hover,#grip.on{border-left-color:var(--ac)}
+.name{font:600 25px/1.15 "Cormorant Garamond",serif;margin:0 0 34px;letter-spacing:.01em}
+.name small{display:block;font:italic 400 15px "EB Garamond";color:var(--mut);margin-top:6px}
+#tabs a{display:block;padding:3px 0;color:var(--mut);font-size:15px;letter-spacing:.17em;text-transform:uppercase}
+#tabs a.on{color:var(--ac)}#tabs a:hover{color:var(--fg);text-decoration:none}
+#menu{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+details>summary{cursor:pointer;list-style:none;padding:3px 0;color:var(--mut);font-size:15px;letter-spacing:.17em;text-transform:uppercase}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:" +";color:var(--line)}details[open]>summary::after{content:" −"}
+details>summary:hover{color:var(--fg)}
+details.m>summary{font-size:14px;letter-spacing:.12em}
+.in{padding:4px 0 8px 12px;border-left:1px solid var(--line);margin:2px 0 4px 2px;font-size:16px}
+.in label{display:block;cursor:pointer;line-height:1.7}
+.in input[type=checkbox],.in input[type=radio]{accent-color:var(--ac);margin-right:7px}
+.in select,.in input[type=search]{width:100%;font:inherit;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);padding:2px 0;outline:0;border-radius:0}
+.in select option{background:var(--bg)}
+.in .sub{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+#pv{margin-top:auto;padding-top:20px;font-size:14px;color:var(--mut);letter-spacing:.08em}
+#pv b{font-weight:500;color:var(--fg)}
+/* centre */
+main{flex:1;min-width:0;padding:56px 56px 120px;display:flex;justify-content:center}
+#center{width:100%;max-width:660px}
+h1{font:500 38px/1.15 "Cormorant Garamond",serif;margin:.1em 0 .3em;letter-spacing:.005em}
+h2{font:500 26px/1.2 "Cormorant Garamond",serif;margin:2em 0 .5em;color:var(--ac)}
+h3{font:600 20px/1.3 "EB Garamond",serif;margin:1.6em 0 .2em;font-variant:small-caps;letter-spacing:.06em}
+.lead{color:var(--mut);font-style:italic;margin-bottom:2em}
+p{margin:.6em 0}
+.node{padding:0}.node:hover h3{color:var(--ac)}
+.post+.post{margin-top:110px;padding-top:50px;border-top:1px solid var(--line)}
+.pdate{font-size:15px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+mark{background:var(--hl);color:inherit;padding:0 1px}
+.list{list-style:none;padding:0;margin:1.2em 0}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list .t{font-size:22px;font-weight:500}
+.list .a{font-style:italic;color:var(--mut);font-size:17px}
+.list .l{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.list .l a{margin-right:16px}
+.tree,.tree ul{list-style:none;margin:0;padding-left:18px;border-left:1px solid var(--line)}
+.tree{border:0;padding:0}.tree li{margin:2px 0}
+.tree .ty{font-size:13px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+.fold>summary{font-size:19px;letter-spacing:.02em;text-transform:none;color:var(--fg)}
+pre.kgmd{font:13.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--fg);margin:0}
+.k1{color:var(--ac);font-weight:600}.k2{color:#8a5a9e}.k3{color:var(--mut);font-style:italic}.k4{color:#2d7a6b}
+[data-theme=dark] .k4{color:#7fd1c0}[data-theme=dark] .k2{color:#d6a5ea}
+svg text{fill:var(--fg);font:13px "EB Garamond"}svg .e{stroke:var(--mut);fill:none;stroke-width:.8}svg rect{fill:none;stroke:var(--ac);stroke-width:.8}
+.back{font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.about img{width:170px;height:170px;object-fit:cover;border-radius:50%;float:right;margin:0 0 12px 24px}
+.about h3{margin-top:2em}.about ul{padding-left:1.1em}
+/* right */
+#right{width:var(--rw);padding:34px 30px 22px 22px;position:sticky;top:0;height:100vh;overflow:auto;font-size:16px;border-left:1px solid var(--line)}
+#right.off{display:none}
+#right summary{font-size:14px}
+dl{margin:6px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:3px 14px}
+dt{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}dd{margin:0;line-height:1.4}
+.views a{margin-right:12px;font-size:15px;color:var(--mut)}.views a.on{color:var(--ac);border-bottom:1px solid var(--ac)}
+.hint{color:var(--mut);font-style:italic;font-size:15px}
+@media(max-width:1000px){body{flex-direction:column}#side,#right{position:static;width:100%!important;height:auto;border:0}#grip{display:none}main{padding:28px 22px}}
 </style>
 </head>
 <body>
 <aside id="side">
-  <h1 class="name">Dr. Trần Thủ Lễ</h1>
-  <div class="theme" id="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="sepia">Sepia</button></div>
-  <nav id="tabs"><a data-tab="home">Home</a><a data-tab="research">Research</a><a data-tab="bio">Bio</a></nav>
-  <div class="sec">
-    <details open><summary data-i="find">Find</summary><div class="in"><input type="search" id="q" placeholder="…"></div></details>
-    <details><summary data-i="view">View</summary><div class="in" id="view">
-      <label class="ck"><input type="radio" name="v" value="book" checked> <span data-i="book">Book</span></label>
-      <label class="ck"><input type="radio" name="v" value="cards"> <span data-i="cards">Cards</span></label>
-      <label class="ck"><input type="radio" name="v" value="graph"> <span data-i="graph">Graph</span></label>
-      <label class="ck"><input type="checkbox" id="showtags" checked> <span data-i="tags">Show tags</span></label></div></details>
-    <details><summary data-i="language">Language</summary><div class="in">
-      <select id="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></div></details>
-    <details><summary data-i="filter">Filter</summary><div class="in" id="filter"></div></details>
-    <details><summary data-i="highlights">Highlights</summary><div class="in">
-      <label class="ck"><input type="checkbox" id="hl" checked> <span data-i="hltypes">Node types</span></label></div></details>
-  </div>
-  <div id="pv"><span data-i="pageviews">PageViews</span>: <b id="pvn">–</b></div>
+  <div class="name">Dr. Trần Thủ Lễ<small>Applied optimisation</small></div>
+  <nav id="tabs"><a data-tab="home">Home</a><a data-tab="research">Research</a><a data-tab="notes">Notes</a><a data-tab="teaching">Teaching</a><a data-tab="about">About</a></nav>
+  <details id="menu" data-k="menu" open><summary data-i="menu">Menu</summary>
+    <details class="m" data-k="view"><summary data-i="view">View</summary><div class="in"><select id="theme">
+      <option value="academic">Academic</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option></select></div></details>
+    <details class="m" data-k="find"><summary data-i="find">Find</summary><div class="in"><input type="search" id="q"></div></details>
+    <details class="m" data-k="filters"><summary data-i="filters">Filters</summary><div class="in" id="filters"></div></details>
+    <details class="m" data-k="tags"><summary data-i="tags">Tags</summary><div class="in" id="tagsel"></div></details>
+    <details class="m" data-k="topics"><summary data-i="topics">Topics</summary><div class="in" id="topicsel"></div></details>
+    <details class="m" data-k="language"><summary data-i="language">Language</summary><div class="in"><select id="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></div></details>
+  </details>
+  <div id="pv"><span class="sc" data-i="pageviews">PageViews</span> · <b id="pvn">–</b></div>
 </aside>
 <div id="grip"></div>
-<main id="main"></main>
+<main><div id="center"></div></main>
+<aside id="right">
+  <details open data-k="rf"><summary data-i="file">File</summary>
+    <div class="views" id="views" style="margin-top:6px"></div><dl id="fileattr"></dl></details>
+  <details open data-k="rn" style="margin-top:14px"><summary data-i="node">Node</summary><dl id="nodeattr"><dt></dt><dd class="hint" data-i="hover">Hover over a node.</dd></dl></details>
+</aside>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script>
-const DATA = {"topics": {"maths": "Maths", "code": "Code", "ai": "AI", "research": "Research", "teaching": "Teaching"}, "tagkeys": [null, "date", "topics", "source", "level", "status"], "posts": [{"file": "set-theory.kg.md", "src": "---\nkg: 0.3\nuse:\n- schema\n---\n\n# Set theory: from elements to predicates\n\n@node set-theory\n- label: Set theory, first steps\n- type: Post\n- date: 2026-12-06\n- source: lecture notes\n- level: intro\n- status: draft\n- topics: (maths)\n\nA short KING Markdown demo: each node is a piece of knowledge with tags and links. Switch the view to see nodes, tags and dependencies.\n\n## 1. Membership\n\n@node membership\n- label: Membership and subsets\n- type: Concept\n- date: 2026-12-06\n- source: lecture notes\n- level: intro\n- topics: (maths)\n\nWe write $x \\in A$ if $x$ is an element of $A$. Take $A = \\{1,2\\}$: then $1 \\in A$ and $3 \\notin A$.\n\n$$A \\subseteq B \\iff \\forall x\\,(x \\in A \\Rightarrow x \\in B).$$\n\n@node membership-vs-subset\n- label: In vs. subset\n- type: Warning\n- date: 2026-12-06\n- level: intro\n- link needs: (membership)\n- topics: (maths)\n\nDo not confuse $\\in$ with $\\subseteq$: $1 \\in A$ but $\\{1\\} \\subseteq A$. If $B=\\{\\{1\\},2\\}$ then $\\{1\\}\\in B$.\n\n## 2. Equality and operations\n\n@node equality\n- label: Equality of sets\n- type: Concept\n- date: 2026-12-06\n- level: intro\n- link needs: (membership)\n- topics: (maths)\n\n$$A = B \\iff (A \\subseteq B \\text{ and } B \\subseteq A).$$\n\nTo prove two sets equal, prove both inclusions.\n\n@node operations\n- label: Union, intersection, difference\n- type: Concept\n- date: 2026-12-06\n- source: lecture notes\n- level: intro\n- link needs: (membership)\n- topics: (maths)\n\nFor $A=\\{1,2,3\\}$, $B=\\{3,4\\}$:\n- $A\\cap B=\\{3\\}$\n- $A\\cup B=\\{1,2,3,4\\}$\n- $A\\setminus B=\\{1,2\\}$, and $B\\setminus A=\\{4\\}$ (difference is not commutative).\n\n## 3. Predicates\n\n@node predicate-sets\n- label: Sets defined by predicates\n- type: Concept\n- date: 2026-12-06\n- level: intermediate\n- link needs: (operations, equality)\n- topics: (maths)\n\nFor a predicate $P$ on a universe $U$:\n$$\\{x \\in U \\mid P(x)\\}.$$\nIntersection of predicates gives intersection of sets:\n$$\\{x\\in U\\mid P(x)\\}\\cap\\{x\\in U\\mid Q(x)\\}=\\{x\\in U\\mid P(x)\\land Q(x)\\}.$$\n\n@node multiples-of-six\n- label: Multiples of 6\n- type: Example\n- date: 2026-12-06\n- level: intermediate\n- link needs: (predicate-sets)\n- topics: (maths, teaching)\n\nIn $U=\\{1,\\dots,12\\}$: even $\\cap$ divisible by 3 $=\\{6,12\\}$.\n", "nodes": [{"id": "set-theory", "label": "Set theory, first steps", "type": "Post", "attrs": {"date": "2026-12-06", "source": "lecture notes", "level": "intro", "status": "draft", "topics": ["maths"]}, "content": "A short KING Markdown demo: each node is a piece of knowledge with tags and links. Switch the view to see nodes, tags and dependencies.", "section": "Set theory: from elements to predicates", "level": 1}, {"id": "membership", "label": "Membership and subsets", "type": "Concept", "attrs": {"date": "2026-12-06", "source": "lecture notes", "level": "intro", "topics": ["maths"]}, "content": "We write $x \\in A$ if $x$ is an element of $A$. Take $A = \\{1,2\\}$: then $1 \\in A$ and $3 \\notin A$.\n\n$$A \\subseteq B \\iff \\forall x\\,(x \\in A \\Rightarrow x \\in B).$$", "section": "1. Membership", "level": 2}, {"id": "membership-vs-subset", "label": "In vs. subset", "type": "Warning", "attrs": {"date": "2026-12-06", "level": "intro", "topics": ["maths"]}, "content": "Do not confuse $\\in$ with $\\subseteq$: $1 \\in A$ but $\\{1\\} \\subseteq A$. If $B=\\{\\{1\\},2\\}$ then $\\{1\\}\\in B$.", "section": "1. Membership", "level": 2}, {"id": "equality", "label": "Equality of sets", "type": "Concept", "attrs": {"date": "2026-12-06", "level": "intro", "topics": ["maths"]}, "content": "$$A = B \\iff (A \\subseteq B \\text{ and } B \\subseteq A).$$\n\nTo prove two sets equal, prove both inclusions.", "section": "2. Equality and operations", "level": 2}, {"id": "operations", "label": "Union, intersection, difference", "type": "Concept", "attrs": {"date": "2026-12-06", "source": "lecture notes", "level": "intro", "topics": ["maths"]}, "content": "For $A=\\{1,2,3\\}$, $B=\\{3,4\\}$:\n- $A\\cap B=\\{3\\}$\n- $A\\cup B=\\{1,2,3,4\\}$\n- $A\\setminus B=\\{1,2\\}$, and $B\\setminus A=\\{4\\}$ (difference is not commutative).", "section": "2. Equality and operations", "level": 2}, {"id": "predicate-sets", "label": "Sets defined by predicates", "type": "Concept", "attrs": {"date": "2026-12-06", "level": "intermediate", "topics": ["maths"]}, "content": "For a predicate $P$ on a universe $U$:\n$$\\{x \\in U \\mid P(x)\\}.$$\nIntersection of predicates gives intersection of sets:\n$$\\{x\\in U\\mid P(x)\\}\\cap\\{x\\in U\\mid Q(x)\\}=\\{x\\in U\\mid P(x)\\land Q(x)\\}.$$", "section": "3. Predicates", "level": 2}, {"id": "multiples-of-six", "label": "Multiples of 6", "type": "Example", "attrs": {"date": "2026-12-06", "level": "intermediate", "topics": ["maths", "teaching"]}, "content": "In $U=\\{1,\\dots,12\\}$: even $\\cap$ divisible by 3 $=\\{6,12\\}$.", "section": "3. Predicates", "level": 2}], "links": [{"s": "membership-vs-subset", "t": "membership", "type": "needs"}, {"s": "equality", "t": "membership", "type": "needs"}, {"s": "operations", "t": "membership", "type": "needs"}, {"s": "predicate-sets", "t": "operations", "type": "needs"}, {"s": "predicate-sets", "t": "equality", "type": "needs"}, {"s": "multiples-of-six", "t": "predicate-sets", "type": "needs"}]}]};
-const I18N={en:{find:"Find",view:"View",language:"Language",filter:"Filter",highlights:"Highlights",pageviews:"PageViews",book:"Book",cards:"Cards",graph:"Graph",tags:"Show tags",hltypes:"Node types",topics:"Topics",types:"Types",levels:"Levels",needs:"Needs",none:"No node matches.",src:"KING source",home:"Home",research:"Research",bio:"Bio"},
-vi:{find:"Tìm",view:"Xem",language:"Ngôn ngữ",filter:"Lọc",highlights:"Làm nổi bật",pageviews:"Lượt xem",book:"Sách",cards:"Thẻ",graph:"Đồ thị",tags:"Hiện thẻ tag",hltypes:"Loại node",topics:"Chủ đề",types:"Loại",levels:"Mức độ",needs:"Cần biết trước",none:"Không có node phù hợp.",src:"Mã nguồn KING",home:"Trang chủ",research:"Nghiên cứu",bio:"Tiểu sử"}};
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const S=Object.assign({theme:"light",tab:"home",view:"book",lang:"en",q:"",tags:true,hl:true,fT:{},fY:{},fL:{}},JSON.parse(localStorage.getItem("st")||"{}"));
-const save=()=>localStorage.setItem("st",JSON.stringify({theme:S.theme,lang:S.lang,view:S.view,hl:S.hl,tags:S.tags}));
+const DATA = {"topics": {"maths": "Maths", "code": "Code", "ai": "AI", "research": "Research", "teaching": "Teaching"}, "tagkeys": [null, "date", "topics", "folder", "source", "level", "status"], "posts": [{"file": "set-theory.kg.md", "src": "---\nkg: 0.3\nuse:\n- schema\n---\n\n# Set theory: from elements to predicates\n\n@node set-theory\n- label: Set theory, first steps\n- type: Post\n- date: 2026-12-06\n- source: lecture notes\n- level: intro\n- status: draft\n- folder: Theoretical Mathematics/Set theory\n- topics: (maths)\n\nA short KING Markdown demo: each node is a piece of knowledge with tags and links. Switch the view to see nodes, tags and dependencies.\n\n## 1. Membership\n\n@node membership\n- label: Membership and subsets\n- type: Concept\n- date: 2026-12-06\n- source: lecture notes\n- level: intro\n- topics: (maths)\n\nWe write $x \\in A$ if $x$ is an element of $A$. Take $A = \\{1,2\\}$: then $1 \\in A$ and $3 \\notin A$.\n\n$$A \\subseteq B \\iff \\forall x\\,(x \\in A \\Rightarrow x \\in B).$$\n\n@node membership-vs-subset\n- label: In vs. subset\n- type: Warning\n- date: 2026-12-06\n- level: intro\n- link needs: (membership)\n- topics: (maths)\n\nDo not confuse $\\in$ with $\\subseteq$: $1 \\in A$ but $\\{1\\} \\subseteq A$. If $B=\\{\\{1\\},2\\}$ then $\\{1\\}\\in B$.\n\n## 2. Equality and operations\n\n@node equality\n- label: Equality of sets\n- type: Concept\n- date: 2026-12-06\n- level: intro\n- link needs: (membership)\n- topics: (maths)\n\n$$A = B \\iff (A \\subseteq B \\text{ and } B \\subseteq A).$$\n\nTo prove two sets equal, prove both inclusions.\n\n@node operations\n- label: Union, intersection, difference\n- type: Concept\n- date: 2026-12-06\n- source: lecture notes\n- level: intro\n- link needs: (membership)\n- topics: (maths)\n\nFor $A=\\{1,2,3\\}$, $B=\\{3,4\\}$:\n- $A\\cap B=\\{3\\}$\n- $A\\cup B=\\{1,2,3,4\\}$\n- $A\\setminus B=\\{1,2\\}$, and $B\\setminus A=\\{4\\}$ (difference is not commutative).\n\n## 3. Predicates\n\n@node predicate-sets\n- label: Sets defined by predicates\n- type: Concept\n- date: 2026-12-06\n- level: intermediate\n- link needs: (operations, equality)\n- topics: (maths)\n\nFor a predicate $P$ on a universe $U$:\n$$\\{x \\in U \\mid P(x)\\}.$$\nIntersection of predicates gives intersection of sets:\n$$\\{x\\in U\\mid P(x)\\}\\cap\\{x\\in U\\mid Q(x)\\}=\\{x\\in U\\mid P(x)\\land Q(x)\\}.$$\n\n@node multiples-of-six\n- label: Multiples of 6\n- type: Example\n- date: 2026-12-06\n- level: intermediate\n- link needs: (predicate-sets)\n- topics: (maths, teaching)\n\nIn $U=\\{1,\\dots,12\\}$: even $\\cap$ divisible by 3 $=\\{6,12\\}$.\n", "nodes": [{"id": "set-theory", "label": "Set theory, first steps", "type": "Post", "attrs": {"date": "2026-12-06", "source": "lecture notes", "level": "intro", "status": "draft", "folder": "Theoretical Mathematics/Set theory", "topics": ["maths"]}, "content": "A short KING Markdown demo: each node is a piece of knowledge with tags and links. Switch the view to see nodes, tags and dependencies.", "section": "Set theory: from elements to predicates", "level": 1}, {"id": "membership", "label": "Membership and subsets", "type": "Concept", "attrs": {"date": "2026-12-06", "source": "lecture notes", "level": "intro", "topics": ["maths"]}, "content": "We write $x \\in A$ if $x$ is an element of $A$. Take $A = \\{1,2\\}$: then $1 \\in A$ and $3 \\notin A$.\n\n$$A \\subseteq B \\iff \\forall x\\,(x \\in A \\Rightarrow x \\in B).$$", "section": "1. Membership", "level": 2}, {"id": "membership-vs-subset", "label": "In vs. subset", "type": "Warning", "attrs": {"date": "2026-12-06", "level": "intro", "topics": ["maths"]}, "content": "Do not confuse $\\in$ with $\\subseteq$: $1 \\in A$ but $\\{1\\} \\subseteq A$. If $B=\\{\\{1\\},2\\}$ then $\\{1\\}\\in B$.", "section": "1. Membership", "level": 2}, {"id": "equality", "label": "Equality of sets", "type": "Concept", "attrs": {"date": "2026-12-06", "level": "intro", "topics": ["maths"]}, "content": "$$A = B \\iff (A \\subseteq B \\text{ and } B \\subseteq A).$$\n\nTo prove two sets equal, prove both inclusions.", "section": "2. Equality and operations", "level": 2}, {"id": "operations", "label": "Union, intersection, difference", "type": "Concept", "attrs": {"date": "2026-12-06", "source": "lecture notes", "level": "intro", "topics": ["maths"]}, "content": "For $A=\\{1,2,3\\}$, $B=\\{3,4\\}$:\n- $A\\cap B=\\{3\\}$\n- $A\\cup B=\\{1,2,3,4\\}$\n- $A\\setminus B=\\{1,2\\}$, and $B\\setminus A=\\{4\\}$ (difference is not commutative).", "section": "2. Equality and operations", "level": 2}, {"id": "predicate-sets", "label": "Sets defined by predicates", "type": "Concept", "attrs": {"date": "2026-12-06", "level": "intermediate", "topics": ["maths"]}, "content": "For a predicate $P$ on a universe $U$:\n$$\\{x \\in U \\mid P(x)\\}.$$\nIntersection of predicates gives intersection of sets:\n$$\\{x\\in U\\mid P(x)\\}\\cap\\{x\\in U\\mid Q(x)\\}=\\{x\\in U\\mid P(x)\\land Q(x)\\}.$$", "section": "3. Predicates", "level": 2}, {"id": "multiples-of-six", "label": "Multiples of 6", "type": "Example", "attrs": {"date": "2026-12-06", "level": "intermediate", "topics": ["maths", "teaching"]}, "content": "In $U=\\{1,\\dots,12\\}$: even $\\cap$ divisible by 3 $=\\{6,12\\}$.", "section": "3. Predicates", "level": 2}], "links": [{"s": "membership-vs-subset", "t": "membership", "type": "needs"}, {"s": "equality", "t": "membership", "type": "needs"}, {"s": "operations", "t": "membership", "type": "needs"}, {"s": "predicate-sets", "t": "operations", "type": "needs"}, {"s": "predicate-sets", "t": "equality", "type": "needs"}, {"s": "multiples-of-six", "t": "predicate-sets", "type": "needs"}]}]};
+/* ---- editable site content (placeholders marked TODO) ---- */
+const PAPERS=[ // TODO: replace with real publications
+ {title:"(Placeholder) Paper title",authors:"T.-L. Tran, C. Elvira, H.-P. Dang, C. Herzet",venue:"Venue, year",links:{pdf:"",arXiv:"",HAL:"",ResearchGate:"https://www.researchgate.net/profile/Tran-Thu-Le",Code:"https://github.com/Tran-Thu-Le"}}];
+const COURSES=[ // TODO: replace with real courses
+ {title:"(Placeholder) Course title",info:"Can Tho University",links:{pdf:"",slides:"",docs:"",link:""}}];
+const NOTE_FOLDERS={"Machine Learning":{},"Operations Research":{},"Theoretical Mathematics":{},"Code":{}};
+const ABOUT_LINKS=[["Google Scholar","https://scholar.google.com.vn/citations?user=jBSR_bkAAAAJ"],["List of lecturers at Can Tho University",""],["Blogger","https://tranthule.blogspot.com/"],["Wordpress","https://tranthule.wordpress.com/about/"],["ResearchGate","https://www.researchgate.net/profile/Tran-Thu-Le"],["Gitlab",""],["Github","https://github.com/Tran-Thu-Le"],["Github page","https://tran-thu-le.github.io"],["Scopus Preview",""],["Orcid",""],["HAL",""],["Facebook","https://www.facebook.com/TTranThuLe/"],["Youtube","https://www.youtube.com/@letranthu5165"]];
+const I18N={en:{menu:"Menu",view:"View",find:"Find",filters:"Filters",tags:"Tags",topics:"Topics",language:"Language",pageviews:"PageViews",file:"File",node:"Node",hover:"Hover over a node.",type:"Type",level:"Level",status:"Status",back:"← Notes",needs:"needs",home:"Home",research:"Research",notes:"Notes",teaching:"Teaching",about:"About",none:"Nothing matches.",nodes:"nodes",source:"KING source"},
+vi:{menu:"Menu",view:"Giao diện",find:"Tìm",filters:"Bộ lọc",tags:"Tag",topics:"Chủ đề",language:"Ngôn ngữ",pageviews:"Lượt xem",file:"Tệp",node:"Node",hover:"Rê chuột vào một node.",type:"Loại",level:"Mức độ",status:"Trạng thái",back:"← Notes",needs:"cần",home:"Trang chủ",research:"Nghiên cứu",notes:"Ghi chú",teaching:"Giảng dạy",about:"Giới thiệu",none:"Không có kết quả.",nodes:"node",source:"Mã nguồn KING"}};
+const VIEWS=["lecture","kgmd","tree","module","graph"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const DEF={theme:"academic",lang:"en",view:"lecture",hideTags:{},fT:{},fY:{},fL:{},fS:{},open:{menu:true,rf:true,rn:true},w:230};
+const S=Object.assign({},DEF,JSON.parse(localStorage.getItem("st2")||"{}"));S.tab="home";S.q="";S.note=null;
+const save=()=>{const{tab,q,note,...r}=S;localStorage.setItem("st2",JSON.stringify(r))};
 const t=k=>(I18N[S.lang]||I18N.en)[k]||k;
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const posts=DATA.posts.map((p,i)=>{const head=p.nodes.find(n=>n.type==="Post");return Object.assign(p,{i,head,body:p.nodes.filter(n=>n!==head),by:Object.fromEntries(p.nodes.map(n=>[n.id,n]))})})
+  .sort((a,b)=>(b.head.attrs.date||"").localeCompare(a.head.attrs.date||""));
+let cur=posts[0];
 
-// markdown + math (math is protected from marked, then rendered by KaTeX)
 function md(src){const m=[];src=src.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g,(a,d,i)=>{m.push([d!==undefined,d!==undefined?d:i]);return "@@M"+(m.length-1)+"@@"});
-  let h=marked.parse(src);
-  return h.replace(/@@M(\d+)@@/g,(a,i)=>{const [disp,tx]=m[i];try{return katex.renderToString(tx,{displayMode:disp,throwOnError:false})}catch(e){return esc(tx)}});}
-function mark(html,q){if(!q)return html;const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
-  return html.replace(/(<[^>]*>)|([^<]+)/g,(a,tag,txt)=>tag?tag:txt.replace(re,"<mark>$1</mark>"));}
+  return marked.parse(src).replace(/@@M(\d+)@@/g,(a,i)=>{const[dp,x]=m[i];try{return katex.renderToString(x,{displayMode:dp,throwOnError:false})}catch(e){return esc(x)}});}
+function hi(h){const q=S.q;if(!q)return h;const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");return h.replace(/(<[^>]*>)|([^<]+)/g,(a,tg,tx)=>tg?tg:tx.replace(re,"<mark>$1</mark>"));}
+const on=o=>Object.values(o).some(Boolean);
+function vis(n){const a=n.attrs;
+  if(on(S.fT)&&!(a.topics||[]).some(x=>S.fT[x]))return false;
+  if(on(S.fY)&&!S.fY[n.type])return false;
+  if(on(S.fL)&&!S.fL[a.level])return false;
+  if(on(S.fS)&&!S.fS[a.status])return false;
+  if(S.q&&!(n.label+" "+n.content).toLowerCase().includes(S.q.toLowerCase()))return false;return true;}
+const nid=(p,n)=>`n${p.i}-${n.id}`;
 
-const post=DATA.posts[0], byId=Object.fromEntries(post.nodes.map(n=>[n.id,n]));
-const uniq=(f)=>[...new Set(post.nodes.flatMap(f))];
-function visible(n){const a=n.attrs,tp=a.topics||[];
-  if(Object.values(S.fT).some(x=>x)){if(!tp.some(x=>S.fT[x]))return false}
-  if(Object.values(S.fY).some(x=>x)&&!S.fY[n.type])return false;
-  if(Object.values(S.fL).some(x=>x)&&!S.fL[a.level])return false;
-  if(S.q){const hay=(n.label+" "+n.content+" "+JSON.stringify(a)).toLowerCase();if(!hay.includes(S.q.toLowerCase()))return false}
-  return true;}
-function tagsHtml(n){const a=n.attrs;let h='<div class="tags">';
-  h+=`<span class="chip">${n.type}</span>`;
-  (a.topics||[]).forEach(x=>h+=`<span class="chip topic">#${DATA.topics[x]||x}</span>`);
-  Object.keys(a).filter(k=>k!=="topics").forEach(k=>h+=`<span class="chip">${k}: ${esc(String(a[k]))}</span>`);
-  return h+"</div>";}
-function deps(n){const d=post.links.filter(l=>l.s===n.id&&l.type==="needs");
-  return d.length?`<div class="dep">${t("needs")}: ${d.map(l=>`<a data-go="${l.t}">${esc(byId[l.t].label)}</a>`).join(", ")}</div>`:"";}
-function nodeHtml(n,h){return `<div class="node t-${n.type}" id="n-${n.id}"><h${h}>${mark(esc(n.label),S.q)}</h${h}>${tagsHtml(n)}${mark(md(n.content),S.q)}${deps(n)}</div>`;}
+/* ---- post views (centre = pure content) ---- */
+function vLecture(p,ns){let h=`<div class="pdate">${esc(p.head.attrs.date||"")}</div><h1>${hi(esc(p.head.label))}</h1><div class="lead">${md(p.head.content)}</div>`,sec=null;
+  ns.forEach(n=>{if(n.section!==sec){sec=n.section;if(sec&&sec!==p.head.section)h+=`<h2>${esc(sec)}</h2>`}
+    h+=`<div class="node" data-node="${nid(p,n)}"><h3>${hi(esc(n.label))}</h3>${hi(md(n.content))}</div>`});return h;}
+function vKgmd(p){return"<pre class='kgmd'>"+p.src.split("\n").map(l=>{let e=esc(l);
+  if(/^\s*\/\//.test(l))return`<span class=k3>${e}</span>`;if(/^#+ /.test(l))return`<span class=k1>${e}</span>`;
+  if(/^@(node|link)\b/.test(l))return e.replace(/^(@\w+)(.*)/,'<span class=k2>$1</span><span class=k1>$2</span>');
+  if(/^- [\w-]+:/.test(l))return e.replace(/^(- [\w-]+:)/,'<span class=k4>$1</span>');
+  if(/^---$/.test(l))return`<span class=k3>${e}</span>`;return e}).join("\n")+"</pre>";}
+function vTree(p,ns){const g={};ns.forEach(n=>(g[n.section]??=[]).push(n));
+  return`<h1>${esc(p.head.label)}</h1><ul class="tree"><li>${esc(p.head.id)}<ul>`+Object.entries(g).map(([s,a])=>`<li>${esc(s||"—")}<ul>`+a.map(n=>`<li data-node="${nid(p,n)}"><a data-go="${nid(p,n)}">${esc(n.label)}</a><span class="ty">${n.type}</span></li>`).join("")+"</ul></li>").join("")+"</ul></li></ul>";}
+function vModule(p,ns){const g={};ns.forEach(n=>(g[n.type]??=[]).push(n));
+  return`<h1>${esc(p.head.label)}</h1>`+Object.entries(g).map(([ty,a])=>`<h2>${ty}</h2><ul class="list">`+a.map(n=>{const d=p.links.filter(l=>l.s===n.id&&l.type==="needs");
+    return`<li data-node="${nid(p,n)}"><span class="t">${esc(n.label)}</span>${d.length?`<div class="a">${t("needs")}: ${d.map(l=>esc(p.by[l.t].label)).join(", ")}</div>`:""}</li>`}).join("")+"</ul>").join("");}
+function vGraph(p,ns){const ids=new Set(ns.map(n=>n.id)),dp={};
+  const d=id=>dp[id]??(dp[id]=Math.max(-1,...p.links.filter(l=>l.s===id&&l.type==="needs"&&ids.has(l.t)).map(l=>d(l.t)))+1);
+  ns.forEach(n=>d(n.id));const cols={};ns.forEach(n=>(cols[dp[n.id]]??=[]).push(n));const pos={};let W=0,H=0;
+  Object.entries(cols).forEach(([c,a])=>a.forEach((n,i)=>{pos[n.id]=[10+c*190,10+i*58];W=Math.max(W,10+c*190+170);H=Math.max(H,10+i*58+38)}));
+  let s=`<h1>${esc(p.head.label)}</h1><svg viewBox="0 0 ${W+10} ${H+10}" width="100%"><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0L7,3.5L0,7z" fill="var(--mut)"/></marker></defs>`;
+  p.links.filter(l=>l.type==="needs"&&pos[l.s]&&pos[l.t]).forEach(l=>{const a=pos[l.s],b=pos[l.t];s+=`<path class="e" marker-end="url(#ar)" d="M${a[0]},${a[1]+19} C${a[0]-30},${a[1]+19} ${b[0]+200},${b[1]+19} ${b[0]+170},${b[1]+19}"/>`});
+  ns.forEach(n=>{const[x,y]=pos[n.id];s+=`<g data-node="${nid(p,n)}" data-go="${nid(p,n)}" style="cursor:pointer"><rect x="${x}" y="${y}" width="170" height="38" rx="2"/><text x="${x+8}" y="${y+23}">${esc(n.label.length>24?n.label.slice(0,23)+"…":n.label)}</text></g>`});return s+"</svg>";}
+function renderPost(p){const ns=p.body.filter(vis);
+  if(!ns.length)return`<div class="post" data-post="${p.i}"><h1>${esc(p.head.label)}</h1><p class="hint">${t("none")}</p></div>`;
+  const v=S.view==="kgmd"?vKgmd(p):S.view==="tree"?vTree(p,ns):S.view==="module"?vModule(p,ns):S.view==="graph"?vGraph(p,ns):vLecture(p,ns);
+  return`<article class="post" data-post="${p.i}">${v}</article>`;}
 
-function graphSvg(ns){const ids=new Set(ns.map(n=>n.id)),depth={};
-  const d=id=>depth[id]??(depth[id]=Math.max(-1,...post.links.filter(l=>l.s===id&&l.type==="needs"&&ids.has(l.t)).map(l=>d(l.t)))+1);
-  ns.forEach(n=>d(n.id));const cols={};ns.forEach(n=>(cols[depth[n.id]]??=[]).push(n));
-  const pos={};let W=0,H=0;Object.entries(cols).forEach(([c,a])=>a.forEach((n,i)=>{pos[n.id]=[20+c*200,20+i*60];W=Math.max(W,20+c*200+180);H=Math.max(H,20+i*60+40)}));
-  const col={Concept:"#2563eb",Example:"#16a34a",Warning:"#dc2626",Post:"#9333ea"};
-  let s=`<svg width="${W+20}" height="${H+20}" style="max-width:100%"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>`;
-  post.links.filter(l=>l.type==="needs"&&pos[l.s]&&pos[l.t]).forEach(l=>{const[a,b]=[pos[l.s],pos[l.t]];s+=`<path class="e" marker-end="url(#ar)" d="M${a[0]},${a[1]+20} C${a[0]-40},${a[1]+20} ${b[0]+220},${b[1]+20} ${b[0]+180},${b[1]+20}"/>`});
-  ns.forEach(n=>{const[x,y]=pos[n.id];s+=`<g data-go="${n.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="180" height="40" rx="6" style="stroke:${col[n.type]||"var(--bd)"}"/><text x="${x+8}" y="${y+24}">${esc(n.label.slice(0,26))}</text></g>`});
-  return s+"</svg>";}
+/* ---- pages ---- */
+const linkRow=o=>Object.entries(o).filter(([,u])=>u).map(([k,u])=>`<a href="${u}">${k}</a>`).join("");
+function pageHome(){return posts.filter(p=>p.body.some(vis)||!(S.q||on(S.fT)||on(S.fY)||on(S.fL)||on(S.fS))).map(renderPost).join("")||`<p class="hint">${t("none")}</p>`;}
+function folderTree(){const root={};Object.keys(NOTE_FOLDERS).forEach(k=>root[k]={});
+  posts.forEach(p=>{let n=root;(p.head.attrs.folder||"Unfiled").split("/").forEach(s=>n=n[s]??={});(n.__p??=[]).push(p)});
+  const rec=(n,d)=>Object.entries(n).filter(([k])=>k!=="__p").map(([k,c])=>`<details class="fold" ${d<1?"open":""}><summary>${esc(k)}</summary><div class="in">${rec(c,d+1)}${(c.__p||[]).map(p=>`<div><a data-note="${p.i}">${esc(p.head.label)}</a> <span class="pdate">${esc(p.head.attrs.date||"")}</span></div>`).join("")||(Object.keys(c).filter(x=>x!=="__p").length?"":"<span class=hint>—</span>")}</div></details>`).join("");
+  return rec(root,0);}
+function pageNotes(){if(S.note!==null)return`<a class="back" data-note="">${t("back")}</a><div style="height:30px"></div>`+renderPost(posts.find(p=>p.i===S.note));return`<h1>Notes</h1>`+folderTree();}
+const entry=(x,sub)=>`<li><div class="t">${esc(x.title)}</div><div class="a">${esc(sub)}</div><div class="l">${linkRow(x.links)}</div></li>`;
+const pageResearch=()=>`<h1>Research</h1><ul class="list">${PAPERS.map(p=>entry(p,p.authors+" — "+p.venue)).join("")}</ul>`;
+const pageTeaching=()=>`<h1>Teaching</h1><ul class="list">${COURSES.map(c=>entry(c,c.info)).join("")}</ul>`;
+const pageAbout=()=>`<div class="about"><img src="https://github.com/Tran-Thu-Le/ttl_blog/blob/main/images/TTL-face.jpg?raw=true" alt="Thu-Le Tran"><h1>About me</h1>
+<p>In English: Thu-Le Tran<br>In Vietnamese: Trần Thủ Lễ<br>Family name: Tran; Middle name: Thu; Given name: Le</p>
+<p><a href="data/CV_2023.pdf">My CV</a></p>
+<p>Thu-Le Tran obtained his Ph.D. in Applied Mathematics from the University of Rennes, France, in December 2023. He served as a lecturer at Can Tho University since 2024. His research interests:</p>
+<ul><li>Applied Optimization</li><li>Machine Learning</li><li>Operations Research</li></ul>
+<h3>My supervisors</h3><ul><li>Cédric Herzet (PhD supervisor)</li><li>Clément Elvira (PhD co-supervisor)</li><li>Hong-Phuong Dang (PhD co-supervisor)</li><li>Valérie Monbet (Master supervisor)</li><li>Kien Trung Nguyen (Bachelor supervisor)</li></ul>
+<h3>About my contacts</h3><p>University Email: ttle@ctu.edu.vn<br>Personal Email: letranthu23041996@gmail.com</p>
+<h3>My webpages</h3><ul>${ABOUT_LINKS.map(([k,u])=>`<li>${u?`<a href="${u}">${k}</a>`:k}</li>`).join("")}</ul></div>`;
+const PAGES={home:pageHome,research:pageResearch,notes:pageNotes,teaching:pageTeaching,about:pageAbout};
 
-function renderHome(){
-  const ns=post.nodes.filter(visible), head=post.nodes[0];
-  let h=`<div class="post-h"><div class="meta">${head.attrs.date} · ${head.attrs.source||""}</div><h1>${esc(head.label)}</h1></div>`;
-  if(!ns.length)h+=`<p>${t("none")}</p>`;
-  else if(S.view==="graph")h+=graphSvg(ns);
-  else if(S.view==="cards")h+=`<div class="cards">${ns.map(n=>nodeHtml(n,3)).join("")}</div>`;
-  else{let sec=null;ns.forEach(n=>{if(n.section!==sec){sec=n.section;if(sec&&n!==head)h+=`<h2>${esc(sec)}</h2>`}h+=nodeHtml(n,3)});}
-  h+=`<details class="code src"><summary>${t("src")}</summary><pre>${esc(DATA.posts[0].src||"")}</pre></details>`;
-  return h;}
-const PAGES={
- research:()=>`<h1>Research</h1><p>Mathematical optimization, sparse representations and screening. (Placeholder — edit in <code>kgsrc/template.html</code>.)</p><ul><li><a href="data/CV_2023.pdf">CV</a></li><li><a href="https://scholar.google.com.vn/citations?user=jBSR_bkAAAAJ">Google Scholar</a></li><li><a href="https://www.researchgate.net/profile/Tran-Thu-Le">ResearchGate</a></li></ul>`,
- bio:()=>`<h1>Bio</h1><p><b>Trần Thủ Lễ</b> — PhD student in Mathematical Optimization at Université de Rennes 1, France; lecturer in mathematics.</p><p>Supervisors: Valérie Monbet, Cédric Herzet, Hong-Phuong Dang, Joyce Giacofci, Clément Elvira.</p><p><a href="https://github.com/Tran-Thu-Le">GitHub</a> · <a href="https://tranthule.blogspot.com/">Blogger</a> · <a href="https://www.youtube.com/@letranthu5165">YouTube</a></p>`};
+/* ---- right panel ---- */
+function shown(k){return !S.hideTags[k]}
+function dl(a,extra){return Object.entries(a).filter(([k])=>shown(k)).map(([k,v])=>`<dt>${k}</dt><dd>${esc(Array.isArray(v)?v.map(x=>DATA.topics[x]||x).join(", "):v)}</dd>`).join("")+(extra||"");}
+function renderRight(){const isPost=(S.tab==="home"||(S.tab==="notes"&&S.note!==null));$("#right").classList.toggle("off",!isPost);if(!isPost)return;
+  $("#views").innerHTML=VIEWS.map(v=>`<a data-view="${v}" class="${S.view===v?"on":""}">${v==="kgmd"?"KGMD":v[0].toUpperCase()+v.slice(1)}</a>`).join("");
+  const p=cur,c={};p.body.forEach(n=>c[n.type]=(c[n.type]||0)+1);
+  $("#fileattr").innerHTML=`<dt>file</dt><dd>${esc(p.file)}</dd>`+dl(p.head.attrs,`<dt>${t("nodes")}</dt><dd>${Object.entries(c).map(([k,v])=>v+" "+k).join(", ")}</dd>`);}
+function showNode(id){const m=id&&id.match(/^n(\d+)-(.*)$/);const el=$("#nodeattr");if(!m){return}
+  const p=posts.find(x=>x.i==m[1]),n=p.by[m[2]];if(!n)return;cur=p;renderRightFileOnly();
+  const need=p.links.filter(l=>l.s===n.id&&l.type==="needs").map(l=>p.by[l.t].label).join(", ");
+  el.innerHTML=`<dt>id</dt><dd>${esc(n.id)}</dd><dt>${t("type")}</dt><dd>${n.type}</dd>`+dl(n.attrs,need?`<dt>${t("needs")}</dt><dd>${esc(need)}</dd>`:"");}
+function renderRightFileOnly(){const p=cur,c={};p.body.forEach(n=>c[n.type]=(c[n.type]||0)+1);
+  $("#fileattr").innerHTML=`<dt>file</dt><dd>${esc(p.file)}</dd>`+dl(p.head.attrs,`<dt>${t("nodes")}</dt><dd>${Object.entries(c).map(([k,v])=>v+" "+k).join(", ")}</dd>`);}
 
-function render(){
-  document.documentElement.dataset.theme=S.theme; document.documentElement.lang=S.lang;
-  document.body.classList.toggle("hl-on",S.hl); document.body.classList.toggle("hide-tags",!S.tags);
-  $$("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.theme));
+/* ---- menu ---- */
+function buildMenu(){const uq=f=>[...new Set(posts.flatMap(p=>p.body.flatMap(f)))];
+  const ck=(g,v,l)=>`<label><input type="checkbox" data-f="${g}" value="${esc(v)}" ${(g==="hideTags"?!S.hideTags[v]:S[g][v])?"checked":""}> ${esc(l||v)}</label>`;
+  const sub=(k,title,vals)=>vals.length?`<details class="m" data-k="f-${k}"><summary>${t(title)}</summary><div class="in">${vals.map(v=>ck(k,v)).join("")}</div></details>`:"";
+  $("#filters").innerHTML=sub("fY","type",uq(n=>[n.type]))+sub("fL","level",uq(n=>n.attrs.level?[n.attrs.level]:[]))+sub("fS","status",[...new Set(posts.map(p=>p.head.attrs.status).filter(Boolean))]);
+  $("#tagsel").innerHTML=DATA.tagkeys.map(k=>ck("hideTags",k)).join("");
+  $("#topicsel").innerHTML=Object.entries(DATA.topics).map(([k,l])=>ck("fT",k,l)).join("");
+  $$("details[data-k]").forEach(d=>{if(S.open[d.dataset.k]!==undefined)d.open=S.open[d.dataset.k];d.ontoggle=()=>{S.open[d.dataset.k]=d.open;save()}});}
+
+function render(){const R=document.documentElement;R.dataset.theme=S.theme;R.lang=S.lang;R.style.setProperty("--w",S.w+"px");
   $$("#tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.tab===S.tab);a.textContent=t(a.dataset.tab)});
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
-  $("#main").innerHTML=S.tab==="home"?renderHome():PAGES[S.tab]();
-}
-function buildFilter(){const g=(k,title,vals,f)=>`<b>${t(title)}</b>`+vals.map(v=>`<label class="ck"><input type="checkbox" data-f="${f}" value="${v}"> ${f==="fT"?DATA.topics[v]:v}</label>`).join("");
-  $("#filter").innerHTML=g(0,"topics",Object.keys(DATA.topics),"fT")+g(0,"types",uniq(n=>[n.type]),"fY")+g(0,"levels",uniq(n=>n.attrs.level?[n.attrs.level]:[]),"fL");}
+  $("#center").innerHTML=PAGES[S.tab]();renderRight();}
+function rerenderKeepMenu(){render();}
+
 document.addEventListener("input",e=>{const el=e.target;
-  if(el.id==="q")S.q=el.value; else if(el.dataset.f)S[el.dataset.f][el.value]=el.checked;
-  else if(el.name==="v")S.view=el.value; else if(el.id==="showtags")S.tags=el.checked;
-  else if(el.id==="hl")S.hl=el.checked; else if(el.id==="lang"){S.lang=el.value;buildFilter()} else return;
+  if(el.id==="q")S.q=el.value;else if(el.id==="theme")S.theme=el.value;else if(el.id==="lang"){S.lang=el.value;buildMenu()}
+  else if(el.dataset.f==="hideTags")S.hideTags[el.value]=!el.checked;else if(el.dataset.f)S[el.dataset.f][el.value]=el.checked;else return;
   save();render();});
-document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data-t],[data-tab]");if(!el)return;
-  if(el.dataset.t){S.theme=el.dataset.t}else if(el.dataset.tab){S.tab=el.dataset.tab}
-  else{S.view==="graph"&&(S.view="book",document.querySelector('input[value=book]').checked=true);render();document.getElementById("n-"+el.dataset.go)?.scrollIntoView({behavior:"smooth"});return;}
-  save();render();});
-// resizable sidebar
-const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>document.documentElement.style.setProperty("--w",Math.max(140,Math.min(ev.clientX,innerWidth*.6))+"px");
-  const up=()=>{grip.classList.remove("on");removeEventListener("mousemove",mv);removeEventListener("mouseup",up)};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()};
-// PageViews: local counter only (no data leaves the browser). Replace with a hosted counter if wanted.
-$("#pvn").textContent=(+localStorage.getItem("pv")||0)+1;localStorage.setItem("pv",$("#pvn").textContent);
-$("#lang").value=S.lang;$("#hl").checked=S.hl;$("#showtags").checked=S.tags;document.querySelector(`input[value=${S.view}]`).checked=true;
-buildFilter();render();
+document.addEventListener("click",e=>{const el=e.target.closest("[data-tab],[data-view],[data-note],[data-go]");if(!el)return;
+  if(el.dataset.tab!==undefined){S.tab=el.dataset.tab;S.note=null}
+  else if(el.dataset.view){S.view=el.dataset.view;save()}
+  else if(el.dataset.note!==undefined){S.note=el.dataset.note===""?null:+el.dataset.note;cur=S.note===null?cur:posts.find(p=>p.i===S.note)}
+  else if(el.dataset.go){const id=el.dataset.go;S.view="lecture";render();document.querySelector(`[data-node="${id}"]`)?.scrollIntoView({behavior:"smooth"});return}
+  render();window.scrollTo(0,0);});
+document.addEventListener("mouseover",e=>{const n=e.target.closest("[data-node]");if(n)showNode(n.dataset.node);else{const a=e.target.closest("[data-post]");if(a&&posts[0]){const p=posts.find(x=>x.i==a.dataset.post);if(p&&p!==cur){cur=p;renderRightFileOnly()}}}});
+const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>{S.w=Math.max(150,Math.min(ev.clientX,innerWidth*.45));document.documentElement.style.setProperty("--w",S.w+"px")};
+  const up=()=>{grip.classList.remove("on");removeEventListener("mousemove",mv);removeEventListener("mouseup",up);save()};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()};
+// PageViews: local counter only (nothing leaves the browser).
+const pv=(+localStorage.getItem("pv")||0)+1;localStorage.setItem("pv",pv);$("#pvn").textContent=pv;
+$("#theme").value=S.theme;$("#lang").value=S.lang;buildMenu();render();
 </script>
 </body></html>
