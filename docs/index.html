@@ -84,14 +84,20 @@ svg path.e{fill:none;stroke:var(--line);stroke-width:1.1}svg path.e.rl{stroke:va
 .about img{width:170px;height:170px;object-fit:cover;border-radius:50%;float:right;margin:0 0 12px 24px}
 .about h3{margin-top:2em}.about ul{padding-left:1.1em}
 /* right */
-#right{width:var(--rw);padding:34px 30px 22px 22px;position:sticky;top:0;height:100vh;overflow:auto;font-size:16px;border-left:1px solid var(--line)}
+#right{width:var(--rw);min-width:200px;padding:34px 30px 22px 22px;position:sticky;top:0;height:100vh;overflow:auto;font-size:16px;border-left:1px solid var(--line)}
 #right.off{display:none}
+#rgrip{width:7px;cursor:col-resize;position:sticky;top:0;height:100vh;margin-right:-3px;margin-left:-4px;z-index:5;border-right:1px solid var(--line)}
+#rgrip:hover,#rgrip.on{border-right-color:var(--ac)}
+body.noL #side,body.noL #grip,body.noR #right,body.noR #rgrip{display:none}
+body.noRp #rgrip{display:none}
+#pane{position:fixed;top:12px;left:calc(var(--lw,0px) + 14px);z-index:9;cursor:pointer;font-size:18px;color:var(--mut);letter-spacing:.2em;user-select:none}
+#pane:hover{text-decoration:none;color:var(--fg)}#pane .on{color:var(--ac)}
 #right summary{font-size:14px}
 dl{margin:6px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:3px 14px}
 dt{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}dd{margin:0;line-height:1.4}
 .views a{margin-right:12px;font-size:15px;color:var(--mut)}.views a.on{color:var(--ac);border-bottom:1px solid var(--ac)}
 .hint{color:var(--mut);font-style:italic;font-size:15px}
-@media(max-width:1000px){body{flex-direction:column}#side,#right{position:static;width:100%!important;height:auto;border:0}#grip{display:none}main{padding:28px 22px}}
+@media(max-width:1000px){body{flex-direction:column}#pane{display:none}#side,#right{position:static;width:100%!important;height:auto;border:0}#grip{display:none}main{padding:28px 22px}}
 </style>
 </head>
 <body>
@@ -110,7 +116,9 @@ dt{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
   <div id="pv"><span class="sc" data-i="pageviews">PageViews</span> · <b id="pvn">–</b></div>
 </aside>
 <div id="grip"></div>
+<a id="pane" title="Left / right panel"><span id="pl">◧</span> <span id="pr">◨</span></a>
 <main><div id="center"></div></main>
+<div id="rgrip"></div>
 <aside id="right">
   <details open data-k="rf"><summary data-i="file">File</summary>
     <div class="views" id="views" style="margin-top:6px"></div><dl id="fileattr"></dl></details>
@@ -133,7 +141,7 @@ vi:{menu:"Menu",view:"Giao diện",find:"Tìm",filters:"Bộ lọc",tags:"Tag",t
 const VIEWS=["lecture","kgmd","book","tree","graph"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const DEF={theme:"academic",lang:"en",view:"lecture",hideTags:{},fT:{},fY:{},fL:{},fS:{},open:{menu:true,rf:true,rn:true},w:230};
+const DEF={theme:"academic",lang:"en",view:"lecture",hideTags:{},fT:{},fY:{},fL:{},fS:{},open:{menu:true,rf:true,rn:true},w:230,rw:300,showL:false,showR:true};
 const S=Object.assign({},DEF,JSON.parse(localStorage.getItem("st2")||"{}"));S.tab="home";S.q="";S.note=null;
 const save=()=>{const{tab,q,note,...r}=S;localStorage.setItem("st2",JSON.stringify(r))};
 const t=k=>(I18N[S.lang]||I18N.en)[k]||k;
@@ -238,7 +246,7 @@ const PAGES={home:pageHome,research:pageResearch,notes:pageNotes,teaching:pageTe
 /* ---- right panel ---- */
 function shown(k){return !S.hideTags[k]}
 function dl(a,extra){return Object.entries(a).filter(([k])=>shown(k)).map(([k,v])=>`<dt>${k}</dt><dd>${esc(Array.isArray(v)?v.map(x=>DATA.topics[x]||x).join(", "):v)}</dd>`).join("")+(extra||"");}
-function renderRight(){const isPost=(S.tab==="home"||(S.tab==="notes"&&S.note!==null));$("#right").classList.toggle("off",!isPost);if(!isPost)return;
+function renderRight(){const isPost=(S.tab==="home"||(S.tab==="notes"&&S.note!==null));$("#right").classList.toggle("off",!isPost);document.body.classList.toggle("noRp",!isPost);if(!isPost)return;
   $("#views").innerHTML=VIEWS.map(v=>`<a data-view="${v}" class="${S.view===v?"on":""}">${v==="kgmd"?"KGMD":v[0].toUpperCase()+v.slice(1)}</a>`).join("");
   const p=cur,c={};p.body.forEach(n=>c[n.type]=(c[n.type]||0)+1);
   $("#fileattr").innerHTML=`<dt>file</dt><dd>${esc(p.file)}</dd>`+dl(p.head.attrs,`<dt>${t("nodes")}</dt><dd>${Object.entries(c).map(([k,v])=>v+" "+k).join(", ")}</dd>`);}
@@ -258,7 +266,7 @@ function buildMenu(){const uq=f=>[...new Set(posts.flatMap(p=>p.body.flatMap(f))
   $("#topicsel").innerHTML=Object.entries(DATA.topics).map(([k,l])=>ck("fT",k,l)).join("");
   $$("details[data-k]").forEach(d=>{if(S.open[d.dataset.k]!==undefined)d.open=S.open[d.dataset.k];d.ontoggle=()=>{S.open[d.dataset.k]=d.open;save()}});}
 
-function render(){const R=document.documentElement;R.dataset.theme=S.theme;R.lang=S.lang;R.style.setProperty("--w",S.w+"px");
+function render(){const R=document.documentElement;R.dataset.theme=S.theme;R.lang=S.lang;R.style.setProperty("--w",S.w+"px");R.style.setProperty("--rw",S.rw+"px");R.style.setProperty("--lw",S.showL?S.w+"px":"0px");document.body.classList.toggle("noL",!S.showL);document.body.classList.toggle("noR",!S.showR);$("#pl").className=S.showL?"on":"";$("#pr").className=S.showR?"on":"";
   $$("#tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.tab===S.tab);a.textContent=t(a.dataset.tab)});
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
   $("#center").innerHTML=PAGES[S.tab]();renderRight();}
@@ -269,7 +277,8 @@ document.addEventListener("input",e=>{const el=e.target;
   if(el.id==="q")S.q=el.value;else if(el.id==="theme")S.theme=el.value;else if(el.id==="lang"){S.lang=el.value;buildMenu()}
   else if(el.dataset.f==="hideTags")S.hideTags[el.value]=!el.checked;else if(el.dataset.f)S[el.dataset.f][el.value]=el.checked;else return;
   save();render();});
-document.addEventListener("click",e=>{const el=e.target.closest("[data-tab],[data-view],[data-note],[data-go],[data-lecgo],[data-lecstep],[data-lectoc],[data-lecfold],[data-tfold]");if(!el)return;
+document.addEventListener("click",e=>{if(e.target.closest("#pane")){if(e.target.id==="pl")S.showL=!S.showL;else if(e.target.id==="pr")S.showR=!S.showR;else{S.showL=!S.showL;S.showR=!S.showR}save();render();return}
+  const el=e.target.closest("[data-tab],[data-view],[data-note],[data-go],[data-lecgo],[data-lecstep],[data-lectoc],[data-lecfold],[data-tfold]");if(!el)return;
   const D=el.dataset;
   if(D.lecgo){const[i,x]=D.lecgo.split(":");LEC[i].cur=+x;render();return}
   if(D.lecstep){const[i,d]=D.lecstep.split(":");LEC[i].cur=Math.max(0,LEC[i].cur+ +d);render();return}
@@ -284,7 +293,9 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-tab],[dat
     save();render();document.getElementById(id)?.scrollIntoView({behavior:"smooth"});return}
   render();window.scrollTo(0,0);});
 document.addEventListener("mouseover",e=>{const n=e.target.closest("[data-node]");if(n)showNode(n.dataset.node);else{const a=e.target.closest("[data-post]");if(a&&posts[0]){const p=posts.find(x=>x.i==a.dataset.post);if(p&&p!==cur){cur=p;renderRightFileOnly()}}}});
-const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>{S.w=Math.max(150,Math.min(ev.clientX,innerWidth*.45));document.documentElement.style.setProperty("--w",S.w+"px")};
+const rg=$("#rgrip");rg.onmousedown=e=>{rg.classList.add("on");const mv=ev=>{S.rw=Math.max(200,Math.min(innerWidth-ev.clientX,innerWidth*.5));document.documentElement.style.setProperty("--rw",S.rw+"px")};
+  const up=()=>{rg.classList.remove("on");removeEventListener("mousemove",mv);removeEventListener("mouseup",up);save()};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()};
+const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>{S.w=Math.max(150,Math.min(ev.clientX,innerWidth*.45));document.documentElement.style.setProperty("--w",S.w+"px");document.documentElement.style.setProperty("--lw",S.w+"px")};
   const up=()=>{grip.classList.remove("on");removeEventListener("mousemove",mv);removeEventListener("mouseup",up);save()};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()};
 // PageViews: local counter only (nothing leaves the browser).
 const pv=(+localStorage.getItem("pv")||0)+1;localStorage.setItem("pv",pv);$("#pvn").textContent=pv;
