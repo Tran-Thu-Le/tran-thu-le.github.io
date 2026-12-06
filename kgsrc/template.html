@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Trần Thủ Lễ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{--w:260px}
+[data-theme=light]{--bg:#fff;--side:#f5f5f4;--fg:#1c1c1c;--mut:#6b6b6b;--bd:#dcdcd8;--ac:#1d4ed8;--card:#fafaf9;--hl:#fff3a3}
+[data-theme=dark]{--bg:#16181d;--side:#1d2027;--fg:#e4e4e4;--mut:#9aa0aa;--bd:#2f333c;--ac:#7aa7ff;--card:#1b1e24;--hl:#5a4d10}
+[data-theme=sepia]{--bg:#f1e4c3;--side:#e6d6ae;--fg:#3b2f1e;--mut:#7a6746;--bd:#cdb98a;--ac:#8a3b12;--card:#f6ebd0;--hl:#f0cf6a}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.65 Georgia,"Times New Roman",serif}
+[data-theme=sepia] body{background-image:radial-gradient(ellipse at top,rgba(255,255,255,.25),transparent 70%)}
+#side{width:var(--w);min-width:140px;max-width:70vw;background:var(--side);border-right:1px solid var(--bd);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;font:14px/1.5 system-ui,sans-serif}
+#grip{width:5px;cursor:col-resize;position:sticky;top:0;height:100vh;margin-left:-3px;z-index:5}
+#grip:hover,#grip.on{background:var(--ac);opacity:.5}
+h1.name{font:600 19px Georgia,serif;margin:0 0 18px}
+nav a{display:block;padding:5px 8px;border-radius:4px;color:var(--fg);text-decoration:none;cursor:pointer}
+nav a.on,nav a:hover{background:var(--bd)}
+.sec{margin-top:14px;padding-top:10px;border-top:1px solid var(--bd)}
+details>summary{cursor:pointer;padding:4px 0;font-weight:600;list-style:none}
+details>summary::before{content:"▸ ";color:var(--mut)}details[open]>summary::before{content:"▾ "}
+details .in{padding:4px 0 6px 12px;display:flex;flex-direction:column;gap:4px}
+input[type=search],select{width:100%;padding:4px 6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:4px}
+label.ck{display:flex;gap:6px;align-items:center;cursor:pointer}
+.theme{display:flex;gap:4px;margin-bottom:6px}
+.theme button{flex:1;padding:4px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:4px;cursor:pointer}
+.theme button.on{background:var(--ac);color:var(--bg)}
+#pv{margin-top:auto;padding-top:14px;color:var(--mut);font-size:13px}
+main{flex:1;max-width:860px;padding:32px 40px 80px;min-width:0}
+h1,h2,h3{line-height:1.25}
+.post-h{border-bottom:1px solid var(--bd);margin-bottom:8px}
+.meta{font:13px system-ui,sans-serif;color:var(--mut)}
+.chip{display:inline-block;font:12px system-ui,sans-serif;padding:1px 8px;border:1px solid var(--bd);border-radius:10px;margin:0 4px 2px 0;background:var(--card)}
+.chip.topic{border-color:var(--ac);color:var(--ac)}
+.node{border-left:4px solid var(--bd);padding:2px 0 2px 14px;margin:18px 0}
+.node h3{margin:.2em 0}
+.hl-on .node.t-Concept{border-color:#2563eb}.hl-on .node.t-Example{border-color:#16a34a}.hl-on .node.t-Warning{border-color:#dc2626}.hl-on .node.t-Post{border-color:#9333ea}
+.hl-on .node.t-Concept h3::after{content:" · concept"}.hl-on .node.t-Example h3::after{content:" · example"}.hl-on .node.t-Warning h3::after{content:" · warning"}
+.hl-on h3::after{font:12px system-ui;color:var(--mut)}
+.hide-tags .tags{display:none}
+mark{background:var(--hl);color:inherit}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cards .node{border:1px solid var(--bd);border-left-width:4px;background:var(--card);padding:8px 12px;margin:0;border-radius:4px}
+.dep{font:13px system-ui;color:var(--mut)}.dep a{color:var(--ac);cursor:pointer}
+svg text{fill:var(--fg);font:12px system-ui}svg .e{stroke:var(--mut);fill:none}svg rect{fill:var(--card);stroke:var(--bd)}
+a{color:var(--ac)}
+.src{margin-top:30px;font:13px system-ui}
+details.code pre{background:var(--card);border:1px solid var(--bd);padding:10px;overflow:auto;font-size:12.5px}
+@media(max-width:700px){body{flex-direction:column}#side{width:100%!important;height:auto;position:static;max-width:none}#grip{display:none}main{padding:20px}}
+</style>
+</head>
+<body>
+<aside id="side">
+  <h1 class="name">Dr. Trần Thủ Lễ</h1>
+  <div class="theme" id="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="sepia">Sepia</button></div>
+  <nav id="tabs"><a data-tab="home">Home</a><a data-tab="research">Research</a><a data-tab="bio">Bio</a></nav>
+  <div class="sec">
+    <details open><summary data-i="find">Find</summary><div class="in"><input type="search" id="q" placeholder="…"></div></details>
+    <details><summary data-i="view">View</summary><div class="in" id="view">
+      <label class="ck"><input type="radio" name="v" value="book" checked> <span data-i="book">Book</span></label>
+      <label class="ck"><input type="radio" name="v" value="cards"> <span data-i="cards">Cards</span></label>
+      <label class="ck"><input type="radio" name="v" value="graph"> <span data-i="graph">Graph</span></label>
+      <label class="ck"><input type="checkbox" id="showtags" checked> <span data-i="tags">Show tags</span></label></div></details>
+    <details><summary data-i="language">Language</summary><div class="in">
+      <select id="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></div></details>
+    <details><summary data-i="filter">Filter</summary><div class="in" id="filter"></div></details>
+    <details><summary data-i="highlights">Highlights</summary><div class="in">
+      <label class="ck"><input type="checkbox" id="hl" checked> <span data-i="hltypes">Node types</span></label></div></details>
+  </div>
+  <div id="pv"><span data-i="pageviews">PageViews</span>: <b id="pvn">–</b></div>
+</aside>
+<div id="grip"></div>
+<main id="main"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script>
+const DATA = __DATA__;
+const I18N={en:{find:"Find",view:"View",language:"Language",filter:"Filter",highlights:"Highlights",pageviews:"PageViews",book:"Book",cards:"Cards",graph:"Graph",tags:"Show tags",hltypes:"Node types",topics:"Topics",types:"Types",levels:"Levels",needs:"Needs",none:"No node matches.",src:"KING source",home:"Home",research:"Research",bio:"Bio"},
+vi:{find:"Tìm",view:"Xem",language:"Ngôn ngữ",filter:"Lọc",highlights:"Làm nổi bật",pageviews:"Lượt xem",book:"Sách",cards:"Thẻ",graph:"Đồ thị",tags:"Hiện thẻ tag",hltypes:"Loại node",topics:"Chủ đề",types:"Loại",levels:"Mức độ",needs:"Cần biết trước",none:"Không có node phù hợp.",src:"Mã nguồn KING",home:"Trang chủ",research:"Nghiên cứu",bio:"Tiểu sử"}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const S=Object.assign({theme:"light",tab:"home",view:"book",lang:"en",q:"",tags:true,hl:true,fT:{},fY:{},fL:{}},JSON.parse(localStorage.getItem("st")||"{}"));
+const save=()=>localStorage.setItem("st",JSON.stringify({theme:S.theme,lang:S.lang,view:S.view,hl:S.hl,tags:S.tags}));
+const t=k=>(I18N[S.lang]||I18N.en)[k]||k;
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+// markdown + math (math is protected from marked, then rendered by KaTeX)
+function md(src){const m=[];src=src.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g,(a,d,i)=>{m.push([d!==undefined,d!==undefined?d:i]);return "@@M"+(m.length-1)+"@@"});
+  let h=marked.parse(src);
+  return h.replace(/@@M(\d+)@@/g,(a,i)=>{const [disp,tx]=m[i];try{return katex.renderToString(tx,{displayMode:disp,throwOnError:false})}catch(e){return esc(tx)}});}
+function mark(html,q){if(!q)return html;const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+  return html.replace(/(<[^>]*>)|([^<]+)/g,(a,tag,txt)=>tag?tag:txt.replace(re,"<mark>$1</mark>"));}
+
+const post=DATA.posts[0], byId=Object.fromEntries(post.nodes.map(n=>[n.id,n]));
+const uniq=(f)=>[...new Set(post.nodes.flatMap(f))];
+function visible(n){const a=n.attrs,tp=a.topics||[];
+  if(Object.values(S.fT).some(x=>x)){if(!tp.some(x=>S.fT[x]))return false}
+  if(Object.values(S.fY).some(x=>x)&&!S.fY[n.type])return false;
+  if(Object.values(S.fL).some(x=>x)&&!S.fL[a.level])return false;
+  if(S.q){const hay=(n.label+" "+n.content+" "+JSON.stringify(a)).toLowerCase();if(!hay.includes(S.q.toLowerCase()))return false}
+  return true;}
+function tagsHtml(n){const a=n.attrs;let h='<div class="tags">';
+  h+=`<span class="chip">${n.type}</span>`;
+  (a.topics||[]).forEach(x=>h+=`<span class="chip topic">#${DATA.topics[x]||x}</span>`);
+  Object.keys(a).filter(k=>k!=="topics").forEach(k=>h+=`<span class="chip">${k}: ${esc(String(a[k]))}</span>`);
+  return h+"</div>";}
+function deps(n){const d=post.links.filter(l=>l.s===n.id&&l.type==="needs");
+  return d.length?`<div class="dep">${t("needs")}: ${d.map(l=>`<a data-go="${l.t}">${esc(byId[l.t].label)}</a>`).join(", ")}</div>`:"";}
+function nodeHtml(n,h){return `<div class="node t-${n.type}" id="n-${n.id}"><h${h}>${mark(esc(n.label),S.q)}</h${h}>${tagsHtml(n)}${mark(md(n.content),S.q)}${deps(n)}</div>`;}
+
+function graphSvg(ns){const ids=new Set(ns.map(n=>n.id)),depth={};
+  const d=id=>depth[id]??(depth[id]=Math.max(-1,...post.links.filter(l=>l.s===id&&l.type==="needs"&&ids.has(l.t)).map(l=>d(l.t)))+1);
+  ns.forEach(n=>d(n.id));const cols={};ns.forEach(n=>(cols[depth[n.id]]??=[]).push(n));
+  const pos={};let W=0,H=0;Object.entries(cols).forEach(([c,a])=>a.forEach((n,i)=>{pos[n.id]=[20+c*200,20+i*60];W=Math.max(W,20+c*200+180);H=Math.max(H,20+i*60+40)}));
+  const col={Concept:"#2563eb",Example:"#16a34a",Warning:"#dc2626",Post:"#9333ea"};
+  let s=`<svg width="${W+20}" height="${H+20}" style="max-width:100%"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>`;
+  post.links.filter(l=>l.type==="needs"&&pos[l.s]&&pos[l.t]).forEach(l=>{const[a,b]=[pos[l.s],pos[l.t]];s+=`<path class="e" marker-end="url(#ar)" d="M${a[0]},${a[1]+20} C${a[0]-40},${a[1]+20} ${b[0]+220},${b[1]+20} ${b[0]+180},${b[1]+20}"/>`});
+  ns.forEach(n=>{const[x,y]=pos[n.id];s+=`<g data-go="${n.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="180" height="40" rx="6" style="stroke:${col[n.type]||"var(--bd)"}"/><text x="${x+8}" y="${y+24}">${esc(n.label.slice(0,26))}</text></g>`});
+  return s+"</svg>";}
+
+function renderHome(){
+  const ns=post.nodes.filter(visible), head=post.nodes[0];
+  let h=`<div class="post-h"><div class="meta">${head.attrs.date} · ${head.attrs.source||""}</div><h1>${esc(head.label)}</h1></div>`;
+  if(!ns.length)h+=`<p>${t("none")}</p>`;
+  else if(S.view==="graph")h+=graphSvg(ns);
+  else if(S.view==="cards")h+=`<div class="cards">${ns.map(n=>nodeHtml(n,3)).join("")}</div>`;
+  else{let sec=null;ns.forEach(n=>{if(n.section!==sec){sec=n.section;if(sec&&n!==head)h+=`<h2>${esc(sec)}</h2>`}h+=nodeHtml(n,3)});}
+  h+=`<details class="code src"><summary>${t("src")}</summary><pre>${esc(DATA.posts[0].src||"")}</pre></details>`;
+  return h;}
+const PAGES={
+ research:()=>`<h1>Research</h1><p>Mathematical optimization, sparse representations and screening. (Placeholder — edit in <code>kgsrc/template.html</code>.)</p><ul><li><a href="data/CV_2023.pdf">CV</a></li><li><a href="https://scholar.google.com.vn/citations?user=jBSR_bkAAAAJ">Google Scholar</a></li><li><a href="https://www.researchgate.net/profile/Tran-Thu-Le">ResearchGate</a></li></ul>`,
+ bio:()=>`<h1>Bio</h1><p><b>Trần Thủ Lễ</b> — PhD student in Mathematical Optimization at Université de Rennes 1, France; lecturer in mathematics.</p><p>Supervisors: Valérie Monbet, Cédric Herzet, Hong-Phuong Dang, Joyce Giacofci, Clément Elvira.</p><p><a href="https://github.com/Tran-Thu-Le">GitHub</a> · <a href="https://tranthule.blogspot.com/">Blogger</a> · <a href="https://www.youtube.com/@letranthu5165">YouTube</a></p>`};
+
+function render(){
+  document.documentElement.dataset.theme=S.theme; document.documentElement.lang=S.lang;
+  document.body.classList.toggle("hl-on",S.hl); document.body.classList.toggle("hide-tags",!S.tags);
+  $$("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.theme));
+  $$("#tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.tab===S.tab);a.textContent=t(a.dataset.tab)});
+  $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  $("#main").innerHTML=S.tab==="home"?renderHome():PAGES[S.tab]();
+}
+function buildFilter(){const g=(k,title,vals,f)=>`<b>${t(title)}</b>`+vals.map(v=>`<label class="ck"><input type="checkbox" data-f="${f}" value="${v}"> ${f==="fT"?DATA.topics[v]:v}</label>`).join("");
+  $("#filter").innerHTML=g(0,"topics",Object.keys(DATA.topics),"fT")+g(0,"types",uniq(n=>[n.type]),"fY")+g(0,"levels",uniq(n=>n.attrs.level?[n.attrs.level]:[]),"fL");}
+document.addEventListener("input",e=>{const el=e.target;
+  if(el.id==="q")S.q=el.value; else if(el.dataset.f)S[el.dataset.f][el.value]=el.checked;
+  else if(el.name==="v")S.view=el.value; else if(el.id==="showtags")S.tags=el.checked;
+  else if(el.id==="hl")S.hl=el.checked; else if(el.id==="lang"){S.lang=el.value;buildFilter()} else return;
+  save();render();});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data-t],[data-tab]");if(!el)return;
+  if(el.dataset.t){S.theme=el.dataset.t}else if(el.dataset.tab){S.tab=el.dataset.tab}
+  else{S.view==="graph"&&(S.view="book",document.querySelector('input[value=book]').checked=true);render();document.getElementById("n-"+el.dataset.go)?.scrollIntoView({behavior:"smooth"});return;}
+  save();render();});
+// resizable sidebar
+const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>document.documentElement.style.setProperty("--w",Math.max(140,Math.min(ev.clientX,innerWidth*.6))+"px");
+  const up=()=>{grip.classList.remove("on");removeEventListener("mousemove",mv);removeEventListener("mouseup",up)};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()};
+// PageViews: local counter only (no data leaves the browser). Replace with a hosted counter if wanted.
+$("#pvn").textContent=(+localStorage.getItem("pv")||0)+1;localStorage.setItem("pv",$("#pvn").textContent);
+$("#lang").value=S.lang;$("#hl").checked=S.hl;$("#showtags").checked=S.tags;document.querySelector(`input[value=${S.view}]`).checked=true;
+buildFilter();render();
+</script>
+</body></html>
