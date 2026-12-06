@@ -59,6 +59,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .list .a{font-style:italic;color:var(--mut);font-size:17px}
 .list .l{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
 .list .l a{margin-right:16px}
+.list.num{counter-reset:n}.list.num li{counter-increment:n;position:relative;padding-left:2.2em}.list.num li:before{content:"[" counter(n) "]";position:absolute;left:0;color:var(--mut);font-size:17px}
 .tree,.tree ul{list-style:none;margin:0;padding-left:18px;border-left:1px solid var(--line)}
 .tree{border:0;padding:0}.tree li{margin:2px 0}
 .tree .ty{font-size:13px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
@@ -234,24 +235,15 @@ function folderTree(){const root={};Object.keys(NOTE_FOLDERS).forEach(k=>root[k]
 function pageNotes(){if(S.note!==null)return`<a class="back" data-note="">${t("back")}</a><div style="height:30px"></div>`+renderPost(posts.find(p=>p.i===S.note));return`<h1>Notes</h1>`+folderTree();}
 const entry=x=>`<li><div class="t">${esc(x.title)}</div>${x.authors?`<div class="a">${esc(x.authors)}</div>`:""}<div class="a">${esc(x.venue||x.info||"")}</div><div class="l">${linkRow(x.links)}</div></li>`;
 const pageResearch=()=>`<h1>Research</h1><p class="meta">As of Dec 2023 on the old blog: 9 papers · 31 citations · h-index 4 · RG score 8.1 — see <a href="https://scholar.google.com.vn/citations?user=jBSR_bkAAAAJ&hl=vi">Google Scholar</a> for current numbers.</p>
-<h2 class="sh">Papers</h2><ul class="list">${PAPERS.map(entry).join("")}</ul>
+<h2 class="sh">Papers</h2><ol class="list num">${PAPERS.map(entry).join("")}</ol>
 <h2 class="sh">Conferences</h2><ul class="list">${CONFS.map(([d,t,u])=>`<li><span class="pdate">${d}</span> ${u?`<a href="${u}">${esc(t)}</a>`:esc(t)}</li>`).join("")}</ul>`;
 const pageTeaching=()=>`<h1>Teaching</h1><ul class="list">${COURSES.map(entry).join("")}</ul><p class="hint">Can Tho University, since 2024 — courses to be added.</p>`;
 const pageAbout=()=>`<div class="about"><img src="https://github.com/Tran-Thu-Le/ttl_blog/blob/main/images/TTL-face.jpg?raw=true" alt="Thu-Le Tran"><h1>About me</h1>
 <p>In English: Thu-Le Tran<br>In Vietnamese: Trần Thủ Lễ<br>Family name: Tran; Middle name: Thu; Given name: Le</p>
 <p>My <a href="https://github.com/Tran-Thu-Le/ttl_blog/blob/main/docs/CV_2024.pdf">CV 2024</a>.</p>
-<p>Thu-Le Tran obtained his Ph.D. in Applied Mathematics from the <a href="https://www.univ-rennes1.fr/">University of Rennes</a>, France, in December 2023. He served as a lecturer at <a href="https://en.ctu.edu.vn/">Can Tho University</a> since 2024. His research interests span from theoretical optimization, particularly in convex duality frameworks, to applications in:</p>
-<ol><li>Machine learning</li><li>Operations research</li><li>Signal/Image processing</li><li>Statistics</li></ol>
-<p>Since 2025, his research has been driven by several structural questions:</p>
-<ol>
-<li><b>Static structure:</b> What is the underlying structure of safe screening methods (feature vs. sample screening, static vs. dynamic screening, sequential screening, safe vs. unsafe rules, etc.)?</li>
-<li><b>Dynamic structure:</b> What is the underlying structure of optimization algorithms (gradient, proximal, greedy, and related methods)? Why are these algorithms so efficient across a wide range of optimization problems, particularly in neural networks?</li>
-<li><b>Foundational structure:</b> What is the underlying structure of convex analysis — its notions of convexity, operations, regularization, duality, optimality conditions, and algorithms — and how does this structure connect to related theories such as abstract and generalized convexity, matroid theory, Fourier and Fenchel transforms, idempotent analysis, and Lorentzian polynomials?</li>
-<li><b>Meta-level structure:</b> How should knowledge be structured and organized into an ontology? This includes representation learning, statistical learning, database models, training algorithms, explainable AI (XAI), Transformer models, and, more broadly, the development of sheaf-theoretic models of knowledge in which knowledge emerges from the interaction between an ontology (concepts and relations) and its realizations.</li></ol>
-<h3>My supervisors</h3><ul><li>Cédric Herzet (PhD supervisor)</li><li>Clément Elvira (PhD co-supervisor)</li><li>Hong-Phuong Dang (PhD co-supervisor)</li><li>Valérie Monbet (Master supervisor)</li><li>Kien Trung Nguyen (Bachelor supervisor)</li></ul>
-<h3>Education</h3><ul><li>2020–2023: PhD student in Mathematical Optimization, Université de Rennes 1, France</li><li>2019–2020: Master's student in Fundamental Mathematics, Université de Rennes 1, France</li><li>2018–2019: Master's student in Mathematical Analysis, Can Tho University, Vietnam</li><li>2014–2018: Bachelor's degree in Mathematics, Can Tho University, Vietnam</li><li>2011–2014: Nguyen Thi Minh Khai High School for the Gifted, Soc Trang Province, Vietnam</li></ul>
-<h3>Awards and honors</h3><ul><li>2014–2018: 3 bronze medals and 4 silver medals, National Mathematics Olympiad for Students</li><li>2019: Lebesgue Master Scholarship of Henri Lebesgue Center for outstanding students</li></ul>
-<h3>Computer skills</h3><ul><li>Programming languages: Python, Julia, R, Rust</li><li>Markup languages: LaTeX, HTML, Markdown, Typst, Quarto</li></ul>
+<p>Thu-Le Tran obtained his Ph.D. in Applied Mathematics from the <a href="https://www.univ-rennes1.fr/">University of Rennes</a>, France, in December 2023. He served as a lecturer at <a href="https://en.ctu.edu.vn/">Can Tho University</a> since 2024. His research interests:</p>
+<ul><li>Applied Optimization</li><li>Machine Learning</li><li>Operations Research</li></ul>
+<h3>People who supervised me</h3><ul><li>Cédric Herzet — my PhD supervisor</li><li>Clément Elvira — my PhD co-supervisor</li><li>Hong-Phuong Dang — my PhD co-supervisor</li><li>Valérie Monbet — my Master supervisor</li><li>Kien Trung Nguyen — my Bachelor supervisor</li></ul>
 <h3>About my contacts</h3><p>University Email: ttle@ctu.edu.vn<br>Personal Email: letranthu23041996@gmail.com</p>
 <h3>My webpages</h3><ul>${ABOUT_LINKS.map(([k,u])=>`<li>${u?`<a href="${u}">${k}</a>`:k}</li>`).join("")}</ul></div>`;
 const PAGES={home:pageHome,research:pageResearch,notes:pageNotes,teaching:pageTeaching,about:pageAbout};
