@@ -13,6 +13,7 @@ use:
 - source: lecture notes
 - level: intro
 - status: draft
+- highlight: yes
 - folder: Theoretical Mathematics/Set theory
 - topics: (maths)
 

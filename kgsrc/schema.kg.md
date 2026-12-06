@@ -72,6 +72,12 @@ One of: intro, intermediate, advanced.
 
 One of: draft, stable.
 
+@node tag-highlight
+- label: highlight
+- type: Concept
+
+Set to `yes` to list the post under the HIGHLIGHTS tab.
+
 # Topics
 
 A post/node lists topics with `- topics: (maths, code)`. The build script checks each against the Topic nodes below.
