@@ -186,7 +186,7 @@ function vLecture(p){const M=model(p),L0=LEC[p.i]??(LEC[p.i]={cur:0,depth:3,fold
   if(!units.length)return vBook(p);
   const unitOf=i=>{let s=i.k==="s"?i.s:M.sec[i.n.sec];for(;s;s=s.parent&&M.sec[s.parent])if(isU.has(s.id))return s.id;return""};
   const body={};L.map={};its.forEach(i=>{const uo=unitOf(i);(body[uo]??=[]).push(i);if(i.k==='n')L.map[nid(p,i.n)]=units.findIndex(x=>x.id===uo)});
-  L.cur=Math.min(L.cur,units.length-1);const u=units[L.cur],par=s=>{let q=s.parent&&M.sec[s.parent];while(q&&!isU.has(q.id))q=q.parent&&M.sec[q.parent];return q?q.id:null};
+  L.max=units.length-1;L.cur=Math.min(L.cur,units.length-1);const u=units[L.cur],par=s=>{let q=s.parent&&M.sec[s.parent];while(q&&!isU.has(q.id))q=q.parent&&M.sec[q.parent];return q?q.id:null};
   const kids=id=>units.filter(x=>par(x)===id),folded=x=>{for(let q=par(x);q;q=par(M.sec[q]))if(L.fold.has(q))return true;return false};
   const toc=units.filter(x=>!folded(x)).map(x=>{const idx=units.indexOf(x),h=kids(x.id).length;
     return`<div class="toc ${idx===L.cur?"on":""}" style="padding-left:${(M.rank(x)-1)*16}px"><span class="tw" data-lecfold="${p.i}:${x.id}">${h?(L.fold.has(x.id)?"▸":"▾"):""}</span><a data-lecgo="${p.i}:${idx}">${esc(x===M.top?p.head.label:x.title)}</a></div>`}).join("");
@@ -294,6 +294,12 @@ document.addEventListener("click",e=>{if(e.target.closest("#pane")){if(e.target.
     save();render();document.getElementById(id)?.scrollIntoView({behavior:"smooth"});return}
   render();window.scrollTo(0,0);});
 document.addEventListener("mouseover",e=>{const n=e.target.closest("[data-node]");if(n)showNode(n.dataset.node);else{const a=e.target.closest("[data-post]");if(a&&posts[0]){const p=posts.find(x=>x.i==a.dataset.post);if(p&&p!==cur){cur=p;renderRightFileOnly()}}}});
+let hoverPost=null;
+$("#center").addEventListener("mouseover",e=>{const a=e.target.closest("[data-post]");hoverPost=a?a.dataset.post:null});
+$("#center").addEventListener("mouseleave",()=>hoverPost=null);
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!["ArrowLeft","ArrowRight"].includes(e.key)||S.view!=="lecture"||hoverPost===null)return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const l=LEC[hoverPost];if(!l)return;
+  const d=e.key==="ArrowLeft"?-1:1,n=Math.max(0,l.cur+d);if(d>0&&l.max!==undefined&&l.cur>=l.max)return;e.preventDefault();l.cur=n;render();});
 const rg=$("#rgrip");rg.onmousedown=e=>{rg.classList.add("on");const mv=ev=>{S.rw=Math.max(200,Math.min(innerWidth-ev.clientX,innerWidth*.5));document.documentElement.style.setProperty("--rw",S.rw+"px")};
   const up=()=>{rg.classList.remove("on");removeEventListener("mousemove",mv);removeEventListener("mouseup",up);save()};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()};
 const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>{S.w=Math.max(150,Math.min(ev.clientX,innerWidth*.45));document.documentElement.style.setProperty("--w",S.w+"px");document.documentElement.style.setProperty("--lw",S.w+"px")};
