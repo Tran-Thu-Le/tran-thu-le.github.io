@@ -35,10 +35,12 @@ for f in POSTS:
             sys.exit(f"{f}:{n['line']}: unknown topic {bad}; add it to schema.kg.md")
         sec = secs.get(n.get("parent"))
         nodes.append(dict(id=n["id"], label=n["label"], type=n["type"], attrs=a,
-                          content=n.get("content", ""), section=sec["title"] if sec else "",
+                          content=n.get("content", ""), section=sec["title"] if sec else "", sec=n.get("parent"), line=n["line"],
                           level=sec["level"] if sec else 1))
+    sections = [dict(id=n["id"], title=n["title"], level=n["level"], parent=n.get("parent"), line=n["line"], content=n.get("content", ""))
+                for n in d["nodes"] if n["kind"] == "section"]
     links = [dict(s=l["source"], t=l["target"], type=l["type"]) for l in d["links"] if l["type"] not in ("contains", "mention")]
-    posts.append(dict(file=f, src=(HERE / f).read_text(encoding='utf8'), nodes=nodes, links=links))
+    posts.append(dict(file=f, sections=sections, src=(HERE / f).read_text(encoding='utf8'), nodes=nodes, links=links))
 
 data = dict(topics=topics, tagkeys=tagkeys, posts=posts)
 html = (HERE / "template.html").read_text(encoding="utf8").replace("__DATA__", json.dumps(data, ensure_ascii=False))

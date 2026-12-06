@@ -62,10 +62,24 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .tree{border:0;padding:0}.tree li{margin:2px 0}
 .tree .ty{font-size:13px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
 .fold>summary{font-size:19px;letter-spacing:.02em;text-transform:none;color:var(--fg)}
-pre.kgmd{font:13.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--fg);margin:0}
-.k1{color:var(--ac);font-weight:600}.k2{color:#8a5a9e}.k3{color:var(--mut);font-style:italic}.k4{color:#2d7a6b}
-[data-theme=dark] .k4{color:#7fd1c0}[data-theme=dark] .k2{color:#d6a5ea}
-svg text{fill:var(--fg);font:13px "EB Garamond"}svg .e{stroke:var(--mut);fill:none;stroke-width:.8}svg rect{fill:none;stroke:var(--ac);stroke-width:.8}
+pre.kgmd{font:14px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--fg);margin:0}
+[data-theme=dark]{--k-sec:#4FC1FF;--k-node:#E8D48A;--k-kw:#C586C0;--k-key:#9CDCFE;--k-str:#CE9178;--k-com:#6A9955;--k-punct:#808080}
+[data-theme=academic],[data-theme=light],[data-theme=sepia]{--k-sec:#0b6aa8;--k-node:#8a6d00;--k-kw:#9b3f96;--k-key:#1a6f96;--k-str:#a4502b;--k-com:#4d8a3a;--k-punct:#8a8a8a}
+.t-head{color:var(--k-sec)}.t-id{color:var(--k-node)}.t-kw{color:var(--k-kw)}.t-key{color:var(--k-key)}.t-str{color:var(--k-str)}.t-punct{color:var(--k-punct)}.t-com{color:var(--k-com);font-style:italic}
+.ty{font:13px "EB Garamond";letter-spacing:.08em;color:var(--k-kw);margin-left:10px;font-variant:normal;text-transform:uppercase}
+.node h3 small{font:13px ui-monospace,Consolas,monospace;color:var(--mut);margin-left:10px;font-variant:normal;letter-spacing:0}
+.rel{font-size:15px;color:var(--mut);font-style:italic;margin:.5em 0 0}.rel-i{white-space:nowrap}
+h2.sh.first{margin-top:.2em}h4.sh,h5.sh,h6.sh{font-size:20px}
+.lecbar{display:flex;gap:18px;align-items:baseline;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:28px}
+.lecbar .sp{flex:1}.lecbar a.dis{color:var(--line);pointer-events:none}
+.toctree{border-bottom:1px solid var(--line);padding:0 0 14px;margin:-14px 0 24px;font-size:17px}
+.toctree label{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.toctree select{font:inherit;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line)}
+.toc.on a{color:var(--fg);border-bottom:1px solid var(--ac)}.tw{display:inline-block;width:16px;color:var(--mut);cursor:pointer}
+.treev .tr{padding:1px 0;line-height:1.5;font-size:19px}.treev .tr:hover{background:var(--hl)}
+.treev .ic{display:inline-block;width:18px;color:var(--mut)}.treev .nm.s{color:var(--k-sec)}.treev .nm.n{color:var(--fg)}
+.treev .ty{font-size:12px}
+svg path.e{fill:none;stroke:var(--line);stroke-width:1.1}svg path.e.rl{stroke:var(--ac);stroke-dasharray:4 3;stroke-width:.9}svg .gn{stroke:var(--ac);fill:none}svg .gs{stroke:var(--mut);fill:none;stroke-dasharray:0}
 .back{font-size:15px;letter-spacing:.1em;text-transform:uppercase}
 .about img{width:170px;height:170px;object-fit:cover;border-radius:50%;float:right;margin:0 0 12px 24px}
 .about h3{margin-top:2em}.about ul{padding-left:1.1em}
@@ -116,7 +130,7 @@ const NOTE_FOLDERS={"Machine Learning":{},"Operations Research":{},"Theoretical 
 const ABOUT_LINKS=[["Google Scholar","https://scholar.google.com.vn/citations?user=jBSR_bkAAAAJ"],["List of lecturers at Can Tho University",""],["Blogger","https://tranthule.blogspot.com/"],["Wordpress","https://tranthule.wordpress.com/about/"],["ResearchGate","https://www.researchgate.net/profile/Tran-Thu-Le"],["Gitlab",""],["Github","https://github.com/Tran-Thu-Le"],["Github page","https://tran-thu-le.github.io"],["Scopus Preview",""],["Orcid",""],["HAL",""],["Facebook","https://www.facebook.com/TTranThuLe/"],["Youtube","https://www.youtube.com/@letranthu5165"]];
 const I18N={en:{menu:"Menu",view:"View",find:"Find",filters:"Filters",tags:"Tags",topics:"Topics",language:"Language",pageviews:"PageViews",file:"File",node:"Node",hover:"Hover over a node.",type:"Type",level:"Level",status:"Status",back:"← Notes",needs:"needs",home:"Home",research:"Research",notes:"Notes",teaching:"Teaching",about:"About",none:"Nothing matches.",nodes:"nodes",source:"KING source"},
 vi:{menu:"Menu",view:"Giao diện",find:"Tìm",filters:"Bộ lọc",tags:"Tag",topics:"Chủ đề",language:"Ngôn ngữ",pageviews:"Lượt xem",file:"Tệp",node:"Node",hover:"Rê chuột vào một node.",type:"Loại",level:"Mức độ",status:"Trạng thái",back:"← Notes",needs:"cần",home:"Trang chủ",research:"Nghiên cứu",notes:"Ghi chú",teaching:"Giảng dạy",about:"Giới thiệu",none:"Không có kết quả.",nodes:"node",source:"Mã nguồn KING"}};
-const VIEWS=["lecture","kgmd","tree","module","graph"];
+const VIEWS=["lecture","kgmd","book","tree","graph"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const DEF={theme:"academic",lang:"en",view:"lecture",hideTags:{},fT:{},fY:{},fL:{},fS:{},open:{menu:true,rf:true,rn:true},w:230};
@@ -139,30 +153,65 @@ function vis(n){const a=n.attrs;
   if(S.q&&!(n.label+" "+n.content).toLowerCase().includes(S.q.toLowerCase()))return false;return true;}
 const nid=(p,n)=>`n${p.i}-${n.id}`;
 
-/* ---- post views (centre = pure content) ---- */
-function vLecture(p,ns){let h=`<div class="pdate">${esc(p.head.attrs.date||"")}</div><h1>${hi(esc(p.head.label))}</h1><div class="lead">${md(p.head.content)}</div>`,sec=null;
-  ns.forEach(n=>{if(n.section!==sec){sec=n.section;if(sec&&sec!==p.head.section)h+=`<h2>${esc(sec)}</h2>`}
-    h+=`<div class="node" data-node="${nid(p,n)}"><h3>${hi(esc(n.label))}</h3>${hi(md(n.content))}</div>`});return h;}
-function vKgmd(p){return"<pre class='kgmd'>"+p.src.split("\n").map(l=>{let e=esc(l);
-  if(/^\s*\/\//.test(l))return`<span class=k3>${e}</span>`;if(/^#+ /.test(l))return`<span class=k1>${e}</span>`;
-  if(/^@(node|link)\b/.test(l))return e.replace(/^(@\w+)(.*)/,'<span class=k2>$1</span><span class=k1>$2</span>');
-  if(/^- [\w-]+:/.test(l))return e.replace(/^(- [\w-]+:)/,'<span class=k4>$1</span>');
-  if(/^---$/.test(l))return`<span class=k3>${e}</span>`;return e}).join("\n")+"</pre>";}
-function vTree(p,ns){const g={};ns.forEach(n=>(g[n.section]??=[]).push(n));
-  return`<h1>${esc(p.head.label)}</h1><ul class="tree"><li>${esc(p.head.id)}<ul>`+Object.entries(g).map(([s,a])=>`<li>${esc(s||"—")}<ul>`+a.map(n=>`<li data-node="${nid(p,n)}"><a data-go="${nid(p,n)}">${esc(n.label)}</a><span class="ty">${n.type}</span></li>`).join("")+"</ul></li>").join("")+"</ul></li></ul>";}
-function vModule(p,ns){const g={};ns.forEach(n=>(g[n.type]??=[]).push(n));
-  return`<h1>${esc(p.head.label)}</h1>`+Object.entries(g).map(([ty,a])=>`<h2>${ty}</h2><ul class="list">`+a.map(n=>{const d=p.links.filter(l=>l.s===n.id&&l.type==="needs");
-    return`<li data-node="${nid(p,n)}"><span class="t">${esc(n.label)}</span>${d.length?`<div class="a">${t("needs")}: ${d.map(l=>esc(p.by[l.t].label)).join(", ")}</div>`:""}</li>`}).join("")+"</ul>").join("");}
-function vGraph(p,ns){const ids=new Set(ns.map(n=>n.id)),dp={};
-  const d=id=>dp[id]??(dp[id]=Math.max(-1,...p.links.filter(l=>l.s===id&&l.type==="needs"&&ids.has(l.t)).map(l=>d(l.t)))+1);
-  ns.forEach(n=>d(n.id));const cols={};ns.forEach(n=>(cols[dp[n.id]]??=[]).push(n));const pos={};let W=0,H=0;
-  Object.entries(cols).forEach(([c,a])=>a.forEach((n,i)=>{pos[n.id]=[10+c*190,10+i*58];W=Math.max(W,10+c*190+170);H=Math.max(H,10+i*58+38)}));
-  let s=`<h1>${esc(p.head.label)}</h1><svg viewBox="0 0 ${W+10} ${H+10}" width="100%"><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0L7,3.5L0,7z" fill="var(--mut)"/></marker></defs>`;
-  p.links.filter(l=>l.type==="needs"&&pos[l.s]&&pos[l.t]).forEach(l=>{const a=pos[l.s],b=pos[l.t];s+=`<path class="e" marker-end="url(#ar)" d="M${a[0]},${a[1]+19} C${a[0]-30},${a[1]+19} ${b[0]+200},${b[1]+19} ${b[0]+170},${b[1]+19}"/>`});
-  ns.forEach(n=>{const[x,y]=pos[n.id];s+=`<g data-node="${nid(p,n)}" data-go="${nid(p,n)}" style="cursor:pointer"><rect x="${x}" y="${y}" width="170" height="38" rx="2"/><text x="${x+8}" y="${y+23}">${esc(n.label.length>24?n.label.slice(0,23)+"…":n.label)}</text></g>`});return s+"</svg>";}
-function renderPost(p){const ns=p.body.filter(vis);
-  if(!ns.length)return`<div class="post" data-post="${p.i}"><h1>${esc(p.head.label)}</h1><p class="hint">${t("none")}</p></div>`;
-  const v=S.view==="kgmd"?vKgmd(p):S.view==="tree"?vTree(p,ns):S.view==="module"?vModule(p,ns):S.view==="graph"?vGraph(p,ns):vLecture(p,ns);
+/* ---- post views: synced with the KING web app (Lecture, KGMD=Edit, Book, Tree, Graph); centre = pure content ---- */
+const LEC={},TREEC=new Set();
+function model(p){if(p.M)return p.M;const sec=Object.fromEntries(p.sections.map(s=>[s.id,s]));
+  const rank=s=>{let r=1,q=s.parent&&sec[s.parent];while(q){r++;q=q.parent&&sec[q.parent]}return r};
+  const items=[...p.sections.map(s=>({k:"s",id:s.id,line:s.line,s})),...p.body.map(n=>({k:"n",id:n.id,line:n.line,n}))].sort((a,b)=>a.line-b.line);
+  return p.M={sec,rank,items,top:p.sections.find(s=>!s.parent)};}
+function chain(p,id){const M=model(p),o=[];let s=M.sec[id];while(s){o.push(s.id);s=s.parent&&M.sec[s.parent]}return o}
+function visItems(p){const M=model(p),vn=p.body.filter(vis),need=new Set();
+  vn.forEach(n=>chain(p,n.sec).forEach(x=>need.add(x)));
+  return M.items.filter(i=>i.k==="n"?vn.includes(i.n):(need.has(i.id)||(!on(S.fT)&&!on(S.fY)&&!on(S.fL)&&!on(S.fS)&&!S.q)));}
+function titleBlock(p){return`<div class="pdate">${esc(p.head.attrs.date||"")}</div><h1>${hi(esc(p.head.label))}</h1>`+(p.head.content?`<div class="lead">${md(p.head.content)}</div>`:"");}
+function relHtml(p,n){const o=p.links.filter(l=>l.s===n.id),i=p.links.filter(l=>l.t===n.id);if(!o.length&&!i.length)return"";
+  const a=(l,id,ar)=>`<span class="rel-i">${l.type} ${ar} <a data-go="${nid(p,p.by[id])}">${esc(p.by[id].label)}</a></span>`;
+  return`<div class="rel">${o.map(l=>a(l,l.t,"→")).join(" · ")}${o.length&&i.length?" · ":""}${i.map(l=>a(l,l.s,"←")).join(" · ")}</div>`;}
+function itemHtml(p,i){const M=model(p);
+  if(i.k==="s"){if(i.s===M.top)return"";const h=Math.min(Math.max(i.s.level,1),6);return`<h${h} class="sh">${esc(i.s.title)}</h${h}>`+(i.s.content?md(i.s.content):"")}
+  const n=i.n;if(n===p.head)return"";
+  return`<div class="node" data-node="${nid(p,n)}" id="${nid(p,n)}"><h3>${hi(esc(n.label))}<span class="ty">${n.type}</span><small>@${esc(n.id)}</small></h3>${hi(md(n.content))}${relHtml(p,n)}</div>`;}
+function vBook(p){return titleBlock(p)+visItems(p).map(i=>itemHtml(p,i)).join("");}
+function vLecture(p){const M=model(p),L0=LEC[p.i]??(LEC[p.i]={cur:0,depth:3,fold:new Set(),toc:false}),L=L0,its=visItems(p);
+  const units=its.filter(i=>i.k==="s"&&M.rank(i.s)<=L.depth).map(i=>i.s),isU=new Set(units.map(u=>u.id));
+  if(!units.length)return vBook(p);
+  const unitOf=i=>{let s=i.k==="s"?i.s:M.sec[i.n.sec];for(;s;s=s.parent&&M.sec[s.parent])if(isU.has(s.id))return s.id;return""};
+  const body={};L.map={};its.forEach(i=>{const uo=unitOf(i);(body[uo]??=[]).push(i);if(i.k==='n')L.map[nid(p,i.n)]=units.findIndex(x=>x.id===uo)});
+  L.cur=Math.min(L.cur,units.length-1);const u=units[L.cur],par=s=>{let q=s.parent&&M.sec[s.parent];while(q&&!isU.has(q.id))q=q.parent&&M.sec[q.parent];return q?q.id:null};
+  const kids=id=>units.filter(x=>par(x)===id),folded=x=>{for(let q=par(x);q;q=par(M.sec[q]))if(L.fold.has(q))return true;return false};
+  const toc=units.filter(x=>!folded(x)).map(x=>{const idx=units.indexOf(x),h=kids(x.id).length;
+    return`<div class="toc ${idx===L.cur?"on":""}" style="padding-left:${(M.rank(x)-1)*16}px"><span class="tw" data-lecfold="${p.i}:${x.id}">${h?(L.fold.has(x.id)?"▸":"▾"):""}</span><a data-lecgo="${p.i}:${idx}">${esc(x===M.top?p.head.label:x.title)}</a></div>`}).join("");
+  const sub=kids(u.id);
+  const main=(u===M.top?titleBlock(p):`<h2 class="sh first">${esc(u.title)}</h2>`)+(body[u.id]||[]).filter(i=>!(i.k==="s"&&i.s===u)).map(i=>itemHtml(p,i)).join("")+
+    (sub.length?`<div class="rel" style="margin-top:2em">${sub.map(x=>`<a data-lecgo="${p.i}:${units.indexOf(x)}">${esc(x.title)}</a>`).join(" · ")}</div>`:"");
+  return`<div class="lecbar"><a data-lectoc="${p.i}">${L.toc?"▾":"▸"} Contents</a><span class="sp"></span><a data-lecstep="${p.i}:-1" class="${L.cur?"":"dis"}">← Prev</a><span>${L.cur+1} / ${units.length}</span><a data-lecstep="${p.i}:1" class="${L.cur<units.length-1?"":"dis"}">Next →</a></div>`+
+   (L.toc?`<div class="toctree"><label>Depth <select data-lecdepth="${p.i}">${[1,2,3,4,5,6].map(d=>`<option ${d===L.depth?"selected":""}>${d}</option>`).join("")}</select></label>${toc}</div>`:"")+main;}
+function vKgmd(p){const rows=p.src.replace(/\r/g,"").split("\n");let fm=false,first=true;
+  return"<pre class='kgmd'>"+rows.map(l=>{const e=esc(l),s=(c,x)=>`<span class="${c}">${x}</span>`;
+    if(/^---\s*$/.test(l)&&(first||fm)){fm=!fm;first=false;return s("t-key",e)}first=false;
+    if(fm){const m=l.match(/^(\s*[\w-]+\s*:)(.*)$/);return m?s("t-key",esc(m[1]))+s("t-str",esc(m[2])):e}
+    if(/^\s*\/\//.test(l))return s("t-com",e);if(/^#+ /.test(l))return s("t-head",e);
+    let m=l.match(/^(@(?:node|link))(\s+)(\S+)(.*)$/);if(m)return s("t-kw",m[1])+m[2]+s("t-id",esc(m[3]))+esc(m[4]);
+    m=l.match(/^(\s*-\s+)(link\s+)?([\w-]+)(\s*:)(.*)$/);if(m)return s("t-punct",esc(m[1]))+(m[2]?s("t-kw",m[2]):"")+s("t-key",esc(m[3]))+s("t-punct",esc(m[4]))+s("t-str",esc(m[5]));
+    return e}).join("\n")+"</pre>";}
+function treeKids(p){const M=model(p),vi=new Set(visItems(p).map(i=>i.id)),k={};
+  M.items.filter(i=>vi.has(i.id)).forEach(i=>{const par=i.k==="s"?i.s.parent:i.n.sec;(k[par||""]??=[]).push(i)});return k}
+function vTree(p){const M=model(p),k=treeKids(p),out=[];
+  const walk=(items,d)=>items.forEach(i=>{const ch=i.k==="s"?(k[i.id]||[]):[],key=p.i+":"+i.id,cl=TREEC.has(key);
+    out.push(`<div class="tr" ${i.k==="n"?`data-node="${nid(p,i.n)}" data-go="${nid(p,i.n)}"`:""} style="padding-left:${d*18}px"><span class="tw" ${ch.length?`data-tfold="${key}"`:""}>${ch.length?(cl?"▸":"▾"):""}</span><span class="ic ${i.k}">${i.k==="s"?"#":"@"}</span><span class="nm ${i.k}">${esc(i.k==="s"?i.s.title:i.n.label)}</span>${i.k==="n"?`<span class="ty">${i.n.type}</span>`:""}</div>`);
+    if(ch.length&&!cl)walk(ch,d+1)});
+  walk(k[""]||[],0);return`<div class="treev">${out.join("")}</div>`;}
+function vGraph(p){const M=model(p),k=treeKids(p),W=165,CW=200,RH=44,pos={},el=[];let row=0;
+  const lay=(i,d)=>{const ch=i.k==="s"?(k[i.id]||[]):[];let y;if(ch.length){const ys=ch.map(c=>lay(c,d+1));y=ys[0]}else y=row++;pos[i.id]={x:10+d*CW,y:10+y*RH,i};return y};
+  (k[""]||[]).forEach(i=>lay(i,0));
+  const H=10+row*RH+20,Wd=Math.max(...Object.values(pos).map(q=>q.x))+W+60;let s="";
+  Object.values(pos).forEach(q=>{if(q.i.k==="s")(k[q.i.id]||[]).forEach(c=>{const b=pos[c.id];s+=`<path class="e" d="M${q.x+W},${q.y+16} H${q.x+W+16} V${b.y+16} H${b.x}"/>`.replace(/H(\d+) V/,"H$1 V")})});
+  p.links.forEach(l=>{const a=pos[l.s],b=pos[l.t];if(!a||!b)return;s+=`<path class="e rl" marker-end="url(#ar)" d="M${a.x+W},${a.y+16} C${a.x+W+60},${a.y+16} ${b.x+W+60},${b.y+16} ${b.x+W},${b.y+16}"/>`});
+  Object.values(pos).forEach(q=>{const lb=q.i.k==="s"?q.i.s.title:q.i.n.label,nn=q.i.k==="n";
+    s+=`<g ${nn?`data-node="${nid(p,q.i.n)}" data-go="${nid(p,q.i.n)}" style="cursor:pointer"`:""}><rect class="${nn?"gn":"gs"}" x="${q.x}" y="${q.y}" width="${W}" height="32" rx="${nn?3:12}"/><text x="${q.x+9}" y="${q.y+20}">${esc(lb.length>22?lb.slice(0,21)+"…":lb)}</text></g>`});
+  return`<svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" style="max-width:100%;height:auto"><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0L7,3.5L0,7z" fill="var(--ac)"/></marker></defs>${s}</svg>`;}
+function renderPost(p){const none=!p.body.some(vis);
+  const v=none?`<h1>${esc(p.head.label)}</h1><p class="hint">${t("none")}</p>`:S.view==="kgmd"?vKgmd(p):S.view==="tree"?vTree(p):S.view==="graph"?vGraph(p):S.view==="book"?vBook(p):vLecture(p);
   return`<article class="post" data-post="${p.i}">${v}</article>`;}
 
 /* ---- pages ---- */
@@ -216,14 +265,23 @@ function render(){const R=document.documentElement;R.dataset.theme=S.theme;R.lan
 function rerenderKeepMenu(){render();}
 
 document.addEventListener("input",e=>{const el=e.target;
+  if(el.dataset.lecdepth){LEC[el.dataset.lecdepth].depth=+el.value;LEC[el.dataset.lecdepth].cur=0;render();return}
   if(el.id==="q")S.q=el.value;else if(el.id==="theme")S.theme=el.value;else if(el.id==="lang"){S.lang=el.value;buildMenu()}
   else if(el.dataset.f==="hideTags")S.hideTags[el.value]=!el.checked;else if(el.dataset.f)S[el.dataset.f][el.value]=el.checked;else return;
   save();render();});
-document.addEventListener("click",e=>{const el=e.target.closest("[data-tab],[data-view],[data-note],[data-go]");if(!el)return;
+document.addEventListener("click",e=>{const el=e.target.closest("[data-tab],[data-view],[data-note],[data-go],[data-lecgo],[data-lecstep],[data-lectoc],[data-lecfold],[data-tfold]");if(!el)return;
+  const D=el.dataset;
+  if(D.lecgo){const[i,x]=D.lecgo.split(":");LEC[i].cur=+x;render();return}
+  if(D.lecstep){const[i,d]=D.lecstep.split(":");LEC[i].cur=Math.max(0,LEC[i].cur+ +d);render();return}
+  if(D.lectoc){LEC[D.lectoc].toc=!LEC[D.lectoc].toc;render();return}
+  if(D.lecfold){const[i,id]=D.lecfold.split(":");const f=LEC[i].fold;f.has(id)?f.delete(id):f.add(id);render();return}
+  if(D.tfold){TREEC.has(D.tfold)?TREEC.delete(D.tfold):TREEC.add(D.tfold);render();return}
   if(el.dataset.tab!==undefined){S.tab=el.dataset.tab;S.note=null}
   else if(el.dataset.view){S.view=el.dataset.view;save()}
   else if(el.dataset.note!==undefined){S.note=el.dataset.note===""?null:+el.dataset.note;cur=S.note===null?cur:posts.find(p=>p.i===S.note)}
-  else if(el.dataset.go){const id=el.dataset.go;S.view="lecture";render();document.querySelector(`[data-node="${id}"]`)?.scrollIntoView({behavior:"smooth"});return}
+  else if(el.dataset.go){const id=el.dataset.go,m=id.match(/^n(\d+)-/),P=posts.find(x=>x.i==m[1]);
+    if(S.view==="lecture"){const l=LEC[P.i];if(l&&l.map&&l.map[id]>=0)l.cur=l.map[id]}else S.view="book";
+    save();render();document.getElementById(id)?.scrollIntoView({behavior:"smooth"});return}
   render();window.scrollTo(0,0);});
 document.addEventListener("mouseover",e=>{const n=e.target.closest("[data-node]");if(n)showNode(n.dataset.node);else{const a=e.target.closest("[data-post]");if(a&&posts[0]){const p=posts.find(x=>x.i==a.dataset.post);if(p&&p!==cur){cur=p;renderRightFileOnly()}}}});
 const grip=$("#grip");grip.onmousedown=e=>{grip.classList.add("on");const mv=ev=>{S.w=Math.max(150,Math.min(ev.clientX,innerWidth*.45));document.documentElement.style.setProperty("--w",S.w+"px")};
